@@ -1,0 +1,19 @@
+[project]
+name = "p5-kreativ-programmieren"
+version = "0.1.0"
+description = "Kreatives Programmieren mit p5.js – Lektionen als ausführbare Markdown-Notebooks"
+requires-python = ">=3.11"
+dependencies = [
+    "jupyterlab>=4",
+    "jupytext>=1.16",
+    "ipykernel",
+]
+
+[dependency-groups]
+pruefen = [
+    "nbclient",
+    "selenium",
+]
+
+[tool.uv]
+package = false
