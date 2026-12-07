@@ -18,7 +18,11 @@ jobs:
   bauen:
     runs-on: ubuntu-latest
     steps:
+      # Immer den neuesten Stand von main bauen. Sonst würde das erneute
+      # Starten eines älteren Laufs eine veraltete Fassung veröffentlichen.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: astral-sh/setup-uv@v6
       - name: JupyterLite-Seite bauen
         run: uv run --group lite python werkzeuge/lite_bauen.py

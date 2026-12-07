@@ -10,6 +10,7 @@ Laden im Notebook mit ``%load_ext p5magic``, danach in einer Zelle::
 Die Zahlen sind Breite und Höhe des Anzeigebereichs (Standard 400 x 400).
 Der Sketch läuft in einem abgeschotteten iframe. Ausgaben von ``print()``
 und ``console.log()`` sowie Fehlermeldungen erscheinen unter der Leinwand.
+Sobald der Sketch läuft, passt sich der Rahmen an Leinwand und Ausgaben an.
 """
 
 import argparse
@@ -102,9 +103,51 @@ _RAHMEN = """<!doctype html>
 {code}
 </script>
 <script>window.__p5umhuelle();</script>
+<script>
+// Meldet der Notebook-Seite, wie groß Leinwand und Ausgaben tatsächlich sind,
+// damit der Rahmen genau passt (siehe _ANPASSEN).
+(function () {{
+  let zuletzt = "";
+  function melde() {{
+    const leinwand = document.querySelector("canvas");
+    const groesse = {{
+      p5rahmen: true,
+      breite: leinwand ? Math.ceil(leinwand.getBoundingClientRect().width) : null,
+      hoehe: Math.ceil(document.body.getBoundingClientRect().height),
+    }};
+    const text = JSON.stringify(groesse);
+    if (text === zuletzt) return;
+    zuletzt = text;
+    parent.postMessage(groesse, "*");
+  }}
+  new ResizeObserver(melde).observe(document.body);
+  new MutationObserver(melde).observe(document.body, {{ childList: true, subtree: true }});
+}})();
+</script>
 </body>
 </html>
 """
+
+
+# Läuft in der Notebook-Seite und setzt die Größe jedes Sketch-Rahmens auf
+# die Werte, die der Sketch meldet. Ohne dieses Skript (etwa in einer
+# Umgebung, die Skripte in Ausgaben nicht ausführt) bleibt der Rahmen so groß,
+# wie %%p5 ihn anlegt.
+_ANPASSEN = """<script>
+(function () {
+  if (window.__p5rahmen) return;
+  window.__p5rahmen = true;
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (!d || d.p5rahmen !== true) return;
+    for (const rahmen of document.querySelectorAll("iframe.p5-sketch")) {
+      if (rahmen.contentWindow !== e.source) continue;
+      if (d.breite) rahmen.style.width = d.breite + "px";
+      rahmen.style.height = d.hoehe + "px";
+    }
+  });
+})();
+</script>"""
 
 
 def sketch_html(code, breite=400, hoehe=400, version=P5_VERSION):
@@ -117,9 +160,10 @@ def sketch_iframe(code, breite=400, hoehe=400, version=P5_VERSION):
     """Bettet die Sketch-Seite als iframe ein, wie sie im Notebook erscheint."""
     seite = html.escape(sketch_html(code, breite, hoehe, version), quote=True)
     return (
-        f'<iframe srcdoc="{seite}" width="{breite + 4}" '
+        f'<iframe class="p5-sketch" srcdoc="{seite}" width="{breite + 4}" '
         f'height="{hoehe + AUSGABE_HOEHE + 16}" sandbox="allow-scripts" '
-        'style="border: 1px solid #ccc;"></iframe>'
+        'style="border: 1px solid #ccc; display: block;"></iframe>'
+        + _ANPASSEN
     )
 
 
