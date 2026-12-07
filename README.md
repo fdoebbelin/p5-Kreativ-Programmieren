@@ -77,7 +77,7 @@ function draw() {
 }
 ```
 
-- Die Zahlen sind Breite und Höhe des Anzeigebereichs (Standard 400 × 400).
+- Die Zahlen sind Breite und Höhe des Anzeigebereichs (Standard 400 × 400). Sobald der Sketch läuft, passt sich der Rahmen an Leinwand und Ausgaben an.
 - Jeder Sketch läuft in einem eigenen, abgeschotteten iframe, Sketches beeinflussen sich also nicht gegenseitig.
 - Ausgaben von `print()` und `console.log()` sowie Fehlermeldungen erscheinen unter der Leinwand.
 - Verwendet wird die aktuelle p5.js-Version 2. Mit `%%p5 400 300 --version 1.11` lässt sich eine andere Version wählen.
