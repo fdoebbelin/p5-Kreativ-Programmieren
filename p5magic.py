@@ -17,7 +17,7 @@ import html
 import shlex
 
 from IPython.core.magic import Magics, cell_magic, magics_class
-from IPython.display import HTML, display
+from IPython.display import display
 
 P5_VERSION = "2"
 AUSGABE_HOEHE = 90
@@ -137,7 +137,11 @@ class P5Magics(Magics):
     def p5(self, zeile, zelle):
         """%%p5 [breite] [hoehe] [--version X] – Sketch als Leinwand anzeigen."""
         args = _argumente(zeile)
-        display(HTML(sketch_iframe(zelle, args.breite, args.hoehe, args.version)))
+        # Als rohes text/html ausgeben: IPython.display.HTML warnt bei jedem
+        # Inhalt, der mit <iframe beginnt ("Consider using IFrame instead").
+        # IFrame passt nicht, weil der Sketch als srcdoc im Sandbox-iframe läuft.
+        iframe = sketch_iframe(zelle, args.breite, args.hoehe, args.version)
+        display({"text/html": iframe}, raw=True)
 
 
 def load_ipython_extension(ipython):
