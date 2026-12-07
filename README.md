@@ -23,6 +23,25 @@ Die Lektionen sind Markdown-Dateien, die JupyterLab direkt als Notebook öffnet.
 
 Jede Lektion endet mit Übungen und einer leeren Zelle zum Ausprobieren.
 
+## Direkt im Browser, ohne Installation
+
+Der Kurs steht als [JupyterLite](https://jupyterlite.readthedocs.io/)-Seite auf GitHub Pages bereit:
+
+**[Kurs im Browser öffnen](https://fdoebbelin.github.io/p5-Kreativ-Programmieren/lab/index.html?path=00%20So%20funktioniert%20dieser%20Kurs.ipynb)**
+
+JupyterLab läuft dort vollständig im Browser, Python kommt über Pyodide dazu. Die Lektionen sind dieselben wie hier, nur als `.ipynb`-Notebooks. Hinweise dazu:
+
+- Der erste Start dauert einige Sekunden, weil Python in den Browser geladen wird.
+- Eigene Änderungen speichert der Browser lokal. Sie bleiben im selben Browser erhalten, sind aber nicht im Repository und auf anderen Geräten nicht sichtbar. Zum Sichern: Rechtsklick auf die Datei → *Download*.
+- Wer eine Lektion auf den Originalzustand zurücksetzen will, löscht sie in der Dateiliste. Danach erscheint wieder die Fassung vom Server.
+
+Die Seite wird bei jedem Push auf `main` von `.github/workflows/jupyterlite.yml` neu gebaut. Lokal bauen und ansehen:
+
+```sh
+uv run --group lite python werkzeuge/lite_bauen.py
+python -m http.server --directory _site
+```
+
 ## Einrichtung
 
 Voraussetzung ist [uv](https://docs.astral.sh/uv/). Die Sketches laden p5.js aus dem Netz (jsDelivr), eine Internetverbindung ist also nötig.
