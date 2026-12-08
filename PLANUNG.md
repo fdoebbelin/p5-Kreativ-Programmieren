@@ -8,8 +8,8 @@ Stand: Dezember 2026. Grundlage ist ein Rundgang durch [The Coding Train](https:
 |---|---|---|
 | *Code! Programming with p5.js* (Variablen bis Arrays) | Lektionen 00–11 | ✅ |
 | Side Track *Video Games* | Module 12–15 (Spieleklassiker) | ✅ |
-| *The Nature of Code* (Vektoren, Kräfte, Schwingungen, Partikel, Agenten, zelluläre Automaten, Fraktale, genetische Algorithmen, neuronale Netze) | Blöcke A–C | ⬜ |
-| Side Tracks *Noise*, *Algorithmic Botany*, *Topics in Native JavaScript* | Block B | ⬜ |
+| *The Nature of Code* (Vektoren, Kräfte, Schwingungen, Partikel, Agenten, zelluläre Automaten, Fraktale, genetische Algorithmen, neuronale Netze) | Blöcke A–C | A und B ✅, C ⬜ |
+| Side Tracks *Noise*, *Algorithmic Botany*, *Topics in Native JavaScript* | Block B | ✅ |
 | Side Tracks *Pixels*, *WebGL*, *Sound*, *p5.js 2.0*, *Working with Data and APIs* | Block D | ⬜ |
 | *ml5.js*, *Neural Networks*, *Transformers.js* | vorerst nicht | – |
 
@@ -35,14 +35,14 @@ Grundlage für die Blöcke B und C, braucht keine Änderung an `p5magic.py`.
 
 ## Block B – Emergenz und Algorithmen (30–35)
 
-| Nr. | Modul | Inhalt | Anknüpfung |
-|---|---|---|---|
-| 30 | Zelluläre Automaten | 1D-Regeln, Game of Life, fallender Sand | 2D-Arrays (Lektion 11) |
-| 31 | Fraktale | rekursive Bäume, Koch-Kurve, L-Systeme | Rekursion (Lektion 11) |
-| 32 | Generative Kunst mit Rauschen | 2D-Noise, Flussfelder, Noise-Schleifen | `noise` (Lektion 11), Flussfelder (Modul 24) |
-| 33 | Labyrinthe und Wegsuche | Labyrinth erzeugen (Backtracking), A*-Suche | Raster (Modul 13) |
-| 34 | Spiel-KI | Tic-Tac-Toe mit Minimax | Rekursion, Spielzustände |
-| 35 | Moderne JavaScript-Werkzeuge | `map`/`filter`/`reduce`/`sort`, Spread-Syntax, Destrukturierung | durchgehend |
+| Nr. | Modul | Inhalt | Anknüpfung | Abschlussprojekt | Stand |
+|---|---|---|---|---|---|
+| 30 | Zelluläre Automaten | 1D-Regeln, Game of Life, fallender Sand | 2D-Arrays (Lektion 11) | Fallender Sand | ✅ |
+| 31 | Fraktale | rekursive Bäume, Koch-Kurve, L-Systeme | Rekursion (Lektion 11) | Garten aus L-Systemen | ✅ |
+| 32 | Generative Kunst mit Rauschen | 2D-Noise, Flussfelder, Noise-Schleifen | `noise` (Lektion 11), Flussfelder (Modul 24) | Generatives Poster | ✅ |
+| 33 | Labyrinthe und Wegsuche | Labyrinth erzeugen (Backtracking), Breitensuche, A*-Suche | Raster (Modul 13) | Flucht aus dem Labyrinth | ✅ |
+| 34 | Spiel-KI | Tic-Tac-Toe mit Minimax, Alpha-Beta | Rekursion, Spielzustände | Tic-Tac-Toe gegen den Computer | ✅ |
+| 35 | Moderne JavaScript-Werkzeuge | `map`/`filter`/`reduce`/`sort`, Spread-Syntax, Destrukturierung | durchgehend | Wetterstation | ✅ |
 
 ## Block C – Evolution und Lernen (40–42)
 
