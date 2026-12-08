@@ -319,7 +319,7 @@ winkelBeschl = (-g / laenge) * sin(winkel);
 
 Die Länge steht im Nenner: **Lange Pendel schwingen langsamer als kurze.** Daraus entsteht ein verblüffendes Kunstwerk, die **Pendelwelle**. Fünfzehn Pendel hängen nebeneinander. Ihre Längen sind so gewählt, dass in derselben Zeit jedes eine Schwingung mehr macht als sein längerer Nachbar. Alle starten im gleichen Winkel. Zuerst laufen sie als Welle auseinander, dann entstehen Schlangenlinien, Muster in zwei und drei Reihen, und nach einer vollen Runde schwingen alle wieder gemeinsam.
 
-Für die Längen nutzen wir die Formel für die Schwingungsdauer eines Pendels, `T = 2π · sqrt(laenge / g)`, nach der Länge umgestellt.
+Für die Längen nutzen wir die Formel für die Schwingungsdauer eines Pendels, `T = 2π · sqrt(laenge / g)`, nach der Länge umgestellt. Sie gilt genau genommen nur für kleine Ausschläge. Bei 30 Grad schwingt ein Pendel knapp 2 % langsamer. Das klingt wenig, aber nach 40 Schwingungen wären die Pendel deutlich aus dem Takt. Der Faktor `korrektur` gleicht das aus.
 
 Wir schauen von oben auf die Pendelreihe: Jedes Pendel ist eine Zeile, seine Kugel bewegt sich waagrecht mit dem Ausschlag hin und her. Oben hängt das längste, unten das kürzeste Pendel. Klicke, um alle Pendel neu zu starten.
 
@@ -329,6 +329,7 @@ const g = 0.4;
 const ANZAHL = 15;
 const ZYKLUS = 3600;   // Bilder, bis alle wieder gleichauf sind (etwa 1 Minute)
 const START = 30;      // Schwingungen des längsten Pendels pro Zyklus
+const AUSSCHLAG = Math.PI / 6; // Startwinkel 30 Grad (Math.PI, weil p5-Konstanten erst in setup bereitstehen)
 
 class Pendel {
   constructor(laenge, farbton) {
@@ -338,7 +339,7 @@ class Pendel {
   }
 
   neuStarten() {
-    this.winkel = PI / 6;
+    this.winkel = AUSSCHLAG;
     this.winkelTempo = 0;
   }
 
@@ -358,9 +359,11 @@ let pendel = [];
 function setup() {
   createCanvas(600, 450);
   colorMode(HSB);
+  // große Ausschläge verlängern die Schwingungsdauer etwas
+  const korrektur = 1 + sq(AUSSCHLAG) / 16 + (11 * pow(AUSSCHLAG, 4)) / 3072;
   for (let i = 0; i < ANZAHL; i++) {
     const periode = ZYKLUS / (START + i);                      // in Bildern
-    const laenge = g * sq(periode / TWO_PI);                    // T = 2π·sqrt(l/g)
+    const laenge = g * sq(periode / (TWO_PI * korrektur));      // T = 2π·sqrt(l/g)
     pendel.push(new Pendel(laenge, map(i, 0, ANZAHL, 180, 330)));
   }
 }
@@ -379,7 +382,7 @@ function draw() {
     p.bewegen();
     const y = 40 + i * 26;
     // Ausschlag auf die Bildbreite skalieren
-    const x = mitte + (p.ausschlag() / (groessteLaenge * sin(PI / 6))) * 220;
+    const x = mitte + (p.ausschlag() / (groessteLaenge * sin(AUSSCHLAG))) * 220;
 
     stroke(0, 0, 60);
     strokeWeight(1);
@@ -394,7 +397,7 @@ function draw() {
 }
 ```
 
-Weil die Simulation Bild für Bild rechnet, entstehen kleine Fehler. Die Muster sind trotzdem gut zu erkennen. Nach 3600 Bildern, also etwa einer Minute, sind alle Pendel wieder fast gleichauf. Nach einer halben Minute bilden sie zwei Reihen, die gegeneinander schwingen.
+Nach einer halben Minute bilden die Pendel zwei Reihen, die gegeneinander schwingen. Nach 3600 Bildern, also etwa einer Minute, sind alle wieder gleichauf. Probiere aus, was passiert, wenn du `korrektur` auf 1 setzt.
 
 ## Übung
 
