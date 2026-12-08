@@ -34,6 +34,18 @@ Vier Module bauen bekannte Spielprinzipien Schritt für Schritt nach, so wie Lek
 | 14 | Mauerbrecher | Ball räumt eine Mauer ab | verschachtelte Schleifen, Kreis-Rechteck-Kollision, Winkel mit `sin`/`cos`, Spielzustände, HSB-Farben |
 | 15 | Felsen im All | Raumschiff zerlegt Felsbrocken | Position, Geschwindigkeit und Beschleunigung als Vektoren, Drehen, Rand-Umbruch, `beginShape`, Zerfall |
 
+### Natur simulieren
+
+Fünf Module nach dem Vorbild von *The Nature of Code* (Daniel Shiffman, [thecodingtrain.com](https://thecodingtrain.com/)). Sie bauen aufeinander auf und setzen die Lektionen 00 bis 11 voraus. Weitere Blöcke sind in [PLANUNG.md](PLANUNG.md) beschrieben.
+
+| Nr. | Modul | Abschlussprojekt | Inhalt |
+|---|---|---|---|
+| 20 | Vektoren | Verfolger, die der Maus nachjagen | `add`/`sub`/`mult`, `mag`, `normalize`, `setMag`, `limit`, statische Funktionen, Position–Geschwindigkeit–Beschleunigung |
+| 21 | Kräfte | Planetensystem | F = m·a, Schwerkraft, Wind, Masse, Reibung, Luftwiderstand, Anziehung |
+| 22 | Schwingungen | Pendelwelle | Winkeltempo, `heading`, Polarkoordinaten, Amplitude und Periode, Wellen, Federn, Pendel |
+| 23 | Partikelsysteme | Feuerwerk | Lebensdauer, rückwärts löschen, Emitter, `extends`/`super`, Polymorphie, `blendMode(ADD)` |
+| 24 | Autonome Agenten | Schwarm | Steuerkraft, Suchen, Ankommen, Fliehen, Umherwandern, Flussfeld, Abstand/Ausrichtung/Zusammenhalt |
+
 ## Direkt im Browser, ohne Installation
 
 Der Kurs steht als [JupyterLite](https://jupyterlite.readthedocs.io/)-Seite auf GitHub Pages bereit:
