@@ -832,13 +832,13 @@ Nach dem Absturz hören die Flügel auf zu schlagen: `zeichneHummel` fragt den Z
 
 ## Übung
 
-1. Begrenze die Fallgeschwindigkeit, zum Beispiel mit `hummel.vy = min(hummel.vy, 8)` in `fallen()`. Wie verändert das das Spielgefühl?
+1. Speichere den Rekord dauerhaft, sodass er auch das Neuladen der Seite übersteht. Die leere Zelle unten hat dafür schon `--speichern` in der ersten Zeile. Nach jedem Absturz merkt sich `storeItem("rekord-flatterflug", rekord)` den Wert, und in `setup` holt `getItem("rekord-flatterflug")` ihn zurück. Beim allerersten Start liefert `getItem` noch `null`, dann soll der Rekord 0 sein.
 2. Mache das Spiel mit der Zeit schwerer: Mit jedem Punkt wird die Lücke 2 Pixel kleiner, aber nie kleiner als 100.
 3. Lass die Säulen langsam auf und ab wandern. Tipp: Merke dir in jeder Säule einen Startwert für `mitte` und addiere `sin(frameCount * 0.03) * 30`.
 4. Bonus: Lege in manche Lücken eine Blüte. Fliegt die Hummel hindurch, gibt es 5 Extrapunkte. Für die Prüfung genügt `dist` zwischen Hummel und Blüte.
 
 ```python
-%%p5 420 480
+%%p5 420 480 --speichern
 // Kopiere das fertige Spiel hierher und erweitere es.
 function setup() {
   createCanvas(420, 480);

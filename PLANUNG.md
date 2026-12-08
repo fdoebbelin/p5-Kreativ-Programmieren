@@ -74,7 +74,7 @@ Gelöst für Block D, geprüft in Chromium (direkt, als eingebettetes iframe und
 | Zusatzbibliotheken | `%%p5` lud nur p5.js | `--mit sound` lädt p5.sound 0.4 (auf Tone.js aufgebaut, für p5.js 2); auch beliebige https-Adressen |
 | Webcam und Mikrofon | `getUserMedia` verweigert Seiten ohne eigenen Ursprung („Invalid security origin“), eine `allow`-Freigabe allein reicht nicht | `--kamera` / `--mikrofon` setzen `allow-same-origin` und `allow="camera"` bzw. `"microphone"`, nur für diese Zelle |
 | Bilder speichern | `save()` in der Sandbox blockiert | `allow-downloads` immer gesetzt |
-| `localStorage` | in der Sandbox ohne `allow-same-origin` gesperrt | in Block D nicht verwendet |
+| `localStorage` | in der Sandbox ohne `allow-same-origin` gesperrt | `--speichern` setzt `allow-same-origin` und lenkt `localStorage` auf einen eigenen Bereich (Präfix `p5-sketch:`), damit der Sketch die Einträge der Notebook-Seite weder sieht noch löscht; genutzt in den Übungen der Module 16, 17 und 19 |
 | Bilder und Daten laden | nur Quellen mit CORS; Dateien neben dem Notebook sind nicht per URL erreichbar | eigene Dateien über jsDelivr (`cdn.jsdelivr.net/gh/…@main/medien/…`), öffentliche Schnittstellen mit CORS (Open-Meteo, USGS) |
 | Klang starten | Browser erlauben Ton erst nach einer Nutzeraktion | im Modul erklärt, Sketches starten Ton beim ersten Klick |
 | Fehler aus Bibliotheken | Meldungen vor dem Aufbau der Ausgabezeile gingen verloren, Tone.js schrieb ein Banner in jede Ausgabe | Meldungen werden gepuffert, `%c`-Formatierung entfernt, `TONE_SILENCE_LOGGING` gesetzt |
