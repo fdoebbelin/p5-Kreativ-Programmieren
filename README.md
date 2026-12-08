@@ -59,6 +59,16 @@ Sechs Module zu Algorithmen, die in Spielen, Kunst und Simulationen stecken. Sie
 | 34 | Spiel-KI | Tic-Tac-Toe gegen den Computer | Spielzustand, Gewinnprüfung, Minimax, Tiefe, Alpha-Beta-Beschneidung |
 | 35 | Moderne JavaScript-Werkzeuge | Wetterstation | Pfeilfunktionen, `map`/`filter`/`reduce`/`sort`, Spread, Destrukturierung, Vorlagen-Strings |
 
+### Evolution und Lernen
+
+Drei Module über Programme, die selbst eine Lösung finden, statt sie vorgegeben zu bekommen. Sie kommen ohne Zusatzbibliothek aus. Hilfreich sind die Module 21 (Kräfte), 22 (Polarkoordinaten) und 35 (`map`/`reduce`).
+
+| Nr. | Modul | Abschlussprojekt | Inhalt |
+|---|---|---|---|
+| 40 | Genetische Algorithmen | Kluge Raketen | Suchraum, DNA, Fitness, Auswahl, Kreuzung, Mutation, Auslesedruck |
+| 41 | Das Perzeptron | Perzeptron zum Anfassen | gewichtete Summe, überwachtes Lernen, Lernrate, Bias, Grenze bei XOR |
+| 42 | Neuronale Netze | Fahrzeuge lernen fahren | versteckte Schicht, Sigmoid, Vorwärtsdurchlauf, Backpropagation, Neuroevolution |
+
 ## Direkt im Browser, ohne Installation
 
 Der Kurs steht als [JupyterLite](https://jupyterlite.readthedocs.io/)-Seite auf GitHub Pages bereit:
