@@ -36,12 +36,17 @@ jobs:
       - name: Browser installieren
         run: uv run --group pruefen playwright install --with-deps ${{ matrix.browser }}
       # Chromium bringt für WebGL einen eigenen Software-Renderer mit. Firefox
-      # braucht ohne Grafikkarte dafür Mesa (llvmpipe).
-      - name: Software-OpenGL für Firefox
+      # kann headless kein WebGL und läuft deshalb mit Fenster auf einem
+      # virtuellen Bildschirm (Xvfb), gezeichnet von Mesa (llvmpipe).
+      - name: Virtueller Bildschirm und Software-OpenGL für Firefox
         if: matrix.browser == 'firefox'
-        run: sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgles2
-      - name: Lektionen prüfen
-        run: uv run --group pruefen python werkzeuge/pruefen.py --browser ${{ matrix.browser }}
+        run: sudo apt-get install -y --no-install-recommends xvfb xauth libgl1 libgl1-mesa-dri libegl1
+      - name: Lektionen prüfen (Chromium)
+        if: matrix.browser == 'chromium'
+        run: uv run --group pruefen python werkzeuge/pruefen.py --browser chromium
+      - name: Lektionen prüfen (Firefox)
+        if: matrix.browser == 'firefox'
+        run: xvfb-run -a uv run --group pruefen python werkzeuge/pruefen.py --browser firefox --fenster
       - name: Bilder fehlerhafter Sketches hochladen
         if: failure()
         uses: actions/upload-artifact@v4

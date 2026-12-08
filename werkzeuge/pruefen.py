@@ -60,7 +60,8 @@ CHROMIUM_ARGS = [
 ]
 FIREFOX_PREFS = {
     # Ohne Grafikkarte (etwa auf GitHub-Rechnern) sperrt Firefox WebGL, weil
-    # er dem Software-Renderer nicht traut. Für die Module 50 und 51 nötig.
+    # er dem Software-Renderer nicht traut. Für die Module 50 und 51 nötig,
+    # zusammen mit --fenster: headless legt Firefox gar keinen WebGL-Kontext an.
     "webgl.force-enabled": True,
     "media.navigator.streams.fake": True,
     "media.navigator.permission.disabled": True,
@@ -187,7 +188,7 @@ async def sketch_pruefen(kontext, seiten, name, sketch):
     return fehler
 
 
-async def im_browser(browsername, aufgaben):
+async def im_browser(browsername, aufgaben, fenster=False):
     """aufgaben: Liste von (lektion, sketch). Liefert {(lektion, zelle): fehler}."""
     ordner = KURS / ".pruefseiten"
     ordner.mkdir(exist_ok=True)
@@ -204,9 +205,9 @@ async def im_browser(browsername, aufgaben):
     try:
         async with async_playwright() as pw:
             if browsername == "firefox":
-                browser = await pw.firefox.launch(firefox_user_prefs=FIREFOX_PREFS)
+                browser = await pw.firefox.launch(headless=not fenster, firefox_user_prefs=FIREFOX_PREFS)
             else:
-                browser = await pw.chromium.launch(args=CHROMIUM_ARGS)
+                browser = await pw.chromium.launch(headless=not fenster, args=CHROMIUM_ARGS)
             kontext = await browser.new_context(viewport={"width": 1000, "height": 900})
             await kontext.route(MEDIEN_URL, medien_umleiten)
             sperre = asyncio.Semaphore(PARALLEL)
@@ -253,6 +254,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("lektionen", nargs="*", type=Path)
     parser.add_argument("--browser", choices=["chromium", "firefox"], default="chromium")
+    parser.add_argument("--fenster", action="store_true",
+                        help="Browser mit Fenster starten. Headless Firefox kann kein WebGL; "
+                             "auf Rechnern ohne Bildschirm mit xvfb-run kombinieren.")
     args = parser.parse_args()
     lektionen = args.lektionen or sorted(KURS.glob("[0-9][0-9] *.md"))
     start = time.monotonic()
@@ -267,7 +271,7 @@ def main():
               + (f", {len(f)} Fehler" if f else ""), flush=True)
 
     print(f"\nBrowser ({args.browser}): {len(aufgaben)} Sketches …", flush=True)
-    ergebnisse = asyncio.run(im_browser(args.browser, aufgaben))
+    ergebnisse = asyncio.run(im_browser(args.browser, aufgaben, args.fenster))
 
     gesamt = 0
     zeilen = []
