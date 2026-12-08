@@ -46,6 +46,19 @@ Fünf Module nach dem Vorbild von *The Nature of Code* (Daniel Shiffman, [thecod
 | 23 | Partikelsysteme | Feuerwerk | Lebensdauer, rückwärts löschen, Emitter, `extends`/`super`, Polymorphie, `blendMode(ADD)` |
 | 24 | Autonome Agenten | Schwarm | Steuerkraft, Suchen, Ankommen, Fliehen, Umherwandern, Flussfeld, Abstand/Ausrichtung/Zusammenhalt |
 
+### Emergenz und Algorithmen
+
+Sechs Module zu Algorithmen, die in Spielen, Kunst und Simulationen stecken. Sie setzen die Lektionen 00 bis 11 voraus. Block A ist hilfreich, aber nicht nötig.
+
+| Nr. | Modul | Abschlussprojekt | Inhalt |
+|---|---|---|---|
+| 30 | Zelluläre Automaten | Fallender Sand | 1D-Regeln (Wolfram-Nummern, Bits), Spiel des Lebens, Torus, Zustände mit Gedächtnis |
+| 31 | Fraktale | Garten aus L-Systemen | Rekursion, `randomSeed`, Koch-Kurve, L-Systeme, Schildkrötengrafik mit `push`/`pop` |
+| 32 | Generative Kunst mit Rauschen | Generatives Poster | `noiseDetail`, 2D- und 3D-Rauschen, Malen mit Teilchen, Endlosschleifen, `noiseSeed` |
+| 33 | Labyrinthe und Wegsuche | Flucht aus dem Labyrinth | Backtracking mit Stapel, Breitensuche mit Warteschlange, Vorgänger, A* |
+| 34 | Spiel-KI | Tic-Tac-Toe gegen den Computer | Spielzustand, Gewinnprüfung, Minimax, Tiefe, Alpha-Beta-Beschneidung |
+| 35 | Moderne JavaScript-Werkzeuge | Wetterstation | Pfeilfunktionen, `map`/`filter`/`reduce`/`sort`, Spread, Destrukturierung, Vorlagen-Strings |
+
 ## Direkt im Browser, ohne Installation
 
 Der Kurs steht als [JupyterLite](https://jupyterlite.readthedocs.io/)-Seite auf GitHub Pages bereit:
