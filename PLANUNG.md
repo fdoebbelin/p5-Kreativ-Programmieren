@@ -7,7 +7,7 @@ Stand: Dezember 2026. Grundlage ist ein Rundgang durch [The Coding Train](https:
 | Coding Train | Kurs | Stand |
 |---|---|---|
 | *Code! Programming with p5.js* (Variablen bis Arrays) | Lektionen 00–11 | ✅ |
-| Side Track *Video Games* | Module 12–15 (Spieleklassiker) | ✅ |
+| Side Track *Video Games* | Module 12–19 (Spieleklassiker) | ✅ |
 | *The Nature of Code* (Vektoren, Kräfte, Schwingungen, Partikel, Agenten, zelluläre Automaten, Fraktale, genetische Algorithmen, neuronale Netze) | Blöcke A–C | ✅ |
 | Side Tracks *Noise*, *Algorithmic Botany*, *Topics in Native JavaScript* | Block B | ✅ |
 | Side Tracks *Pixels*, *WebGL*, *Sound*, *p5.js 2.0*, *Working with Data and APIs* | Block D | ✅ |
@@ -19,7 +19,7 @@ Wie bisher orientiert sich nur die Themenfolge an den Vorbildern. Texte, Beispie
 
 Wie Lektion 10 und die Spieleklassiker: Lernziele, `%load_ext p5magic`, das Thema in Teile zerlegt, jeder Teil eine eigenständig lauffähige `%%p5`-Zelle mit Erklärung, ein Abschlussprojekt, vier Übungen, eine leere Zelle. Lesebeispiele stehen in ```` ```javascript ````-Blöcken innerhalb von `<!-- #region -->` (siehe `werkzeuge/lesebeispiele.py`).
 
-Die Nummer 16 ist für ein mögliches fünftes Spiel der Spieleklassiker reserviert. Jeder Block beginnt bei einer runden Zahl, damit Platz für Ergänzungen bleibt.
+Die Spieleklassiker belegen die Nummern 12 bis 19. Jeder Block beginnt bei einer runden Zahl, damit Platz für Ergänzungen bleibt.
 
 ## Block A – Natur simulieren (20–24)
 
