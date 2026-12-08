@@ -25,7 +25,7 @@ Jede Lektion endet mit Übungen und einer leeren Zelle zum Ausprobieren.
 
 ### Spieleklassiker
 
-Vier Module bauen bekannte Spielprinzipien Schritt für Schritt nach, so wie Lektion 10. Sie setzen die Lektionen 00 bis 11 voraus und sind untereinander unabhängig.
+Acht Module bauen bekannte Spielprinzipien Schritt für Schritt nach, so wie Lektion 10. Namen, Grafik und Level sind eigene Entwürfe. Die Module setzen die Lektionen 00 bis 11 voraus und sind untereinander unabhängig.
 
 | Nr. | Modul | Spielprinzip | Inhalt |
 |---|---|---|---|
@@ -33,6 +33,10 @@ Vier Module bauen bekannte Spielprinzipien Schritt für Schritt nach, so wie Lek
 | 13 | Schlange | Schlange frisst und wächst im Raster | Raster, Vektoren, Array als Warteschlange (`unshift`/`pop`), `frameRate` |
 | 14 | Mauerbrecher | Ball räumt eine Mauer ab | verschachtelte Schleifen, Kreis-Rechteck-Kollision, Winkel mit `sin`/`cos`, Spielzustände, HSB-Farben |
 | 15 | Felsen im All | Raumschiff zerlegt Felsbrocken | Position, Geschwindigkeit und Beschleunigung als Vektoren, Drehen, Rand-Umbruch, `beginShape`, Zerfall |
+| 16 | Flatterflug | Hummel flattert durch Lücken zwischen Säulen | Schwerkraft, Objekte erzeugen und entfernen, Kreis-Rechteck-Kollision, Parallaxe |
+| 17 | Minensuche | Minen aus Zahlen erschließen | 2D-Array, Nachbarn zählen, rekursive Flutfüllung, rechte Maustaste, Funktionen als Argument |
+| 18 | Blockregen | Fallende Steine zu vollen Reihen legen | Formen als Arrays, erst prüfen, dann bewegen, Drehen per Umbau, `splice`/`unshift`, Zeitsteuerung mit `millis` |
+| 19 | Kistenschieber | Roboter schiebt Kisten auf Ziele | Level aus Text, zwei Felder vorausschauen, `every`/`some`, Rückgängig mit Stapel, Kopie und Verweis |
 
 ### Natur simulieren
 
