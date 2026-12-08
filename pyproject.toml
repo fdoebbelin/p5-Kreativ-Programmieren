@@ -12,7 +12,7 @@ dependencies = [
 [dependency-groups]
 pruefen = [
     "nbclient",
-    "selenium",
+    "playwright>=1.49",
 ]
 lite = [
     "jupyterlite-core>=0.8",

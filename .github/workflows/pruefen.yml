@@ -1,0 +1,46 @@
+name: Lektionen prüfen
+
+# Führt jede Lektion als Notebook aus und lädt jeden Sketch im Browser
+# (werkzeuge/pruefen.py). Fehler erscheinen als Anmerkung an der Datei.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefen-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Prüfen (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Firefox ist neu dabei und soll erst zeigen, dass er zuverlässig läuft.
+    # Bis dahin meldet er Fehler, blockiert aber keinen Merge.
+    continue-on-error: ${{ matrix.browser == 'firefox' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Browser installieren
+        run: uv run --group pruefen playwright install --with-deps ${{ matrix.browser }}
+      - name: Lektionen prüfen
+        run: uv run --group pruefen python werkzeuge/pruefen.py --browser ${{ matrix.browser }}
+      - name: Bilder fehlerhafter Sketches hochladen
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruefung-${{ matrix.browser }}
+          path: pruefung/
+          if-no-files-found: ignore
