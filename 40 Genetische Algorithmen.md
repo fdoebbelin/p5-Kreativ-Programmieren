@@ -422,7 +422,7 @@ function draw() {
 }
 ```
 
-Typisch ist: Ohne Mutation (grau) bleibt die Kurve stecken, sobald die Vielfalt aufgebraucht ist. Mit 10 % Mutation (orange) steigt sie schnell an, erreicht das Ziel aber nur mit Glück, weil ständig richtige Buchstaben zerstört werden. Eine kleine Population (grün) braucht viel länger. Da Zufall im Spiel ist, sieht jeder Lauf etwas anders aus.
+Typisch ist: Ohne Mutation (grau) bleibt die Kurve stecken, sobald die Vielfalt aufgebraucht ist. Mit 10 % Mutation (orange) kommt sie kaum über 40 % hinaus, weil ständig richtige Buchstaben zerstört werden. Eine kleine Population (grün) braucht viel länger. Da Zufall im Spiel ist, sieht jeder Lauf etwas anders aus.
 
 ## Teil 5: Auslesedruck
 
@@ -671,7 +671,7 @@ function draw() {
 }
 ```
 
-Nach etwa 20 bis 40 Generationen findet die erste Rakete das Ziel, danach werden es schnell mehr. Ziehst du das Hindernis an eine andere Stelle, sinkt die Trefferzahl zuerst, und dann passt sich die Population an. Niemand hat den Raketen gesagt, wie sie fliegen sollen. Sie haben es durch Auslese gelernt.
+Oft trifft schon nach wenigen Generationen die erste Rakete das Ziel, danach werden es schnell mehr. Ziehst du das Hindernis an eine andere Stelle, sinkt die Trefferzahl zuerst, und dann passt sich die Population an. Niemand hat den Raketen gesagt, wie sie fliegen sollen. Sie haben es durch Auslese gelernt.
 
 ## Übung
 
