@@ -1,0 +1,84 @@
+{
+ "quelle": "NASA Planetary Fact Sheet",
+ "einheiten": {
+  "durchmesser": "km",
+  "abstand": "Millionen km von der Sonne",
+  "umlaufzeit": "Tage",
+  "tageslaenge": "Stunden",
+  "temperatur": "°C, Mittelwert"
+ },
+ "planeten": [
+  {
+   "name": "Merkur",
+   "durchmesser": 4879,
+   "abstand": 57.9,
+   "umlaufzeit": 88.0,
+   "tageslaenge": 4222.6,
+   "temperatur": 167,
+   "farbe": "#9a8f87"
+  },
+  {
+   "name": "Venus",
+   "durchmesser": 12104,
+   "abstand": 108.2,
+   "umlaufzeit": 224.7,
+   "tageslaenge": 2802.0,
+   "temperatur": 464,
+   "farbe": "#e3c27a"
+  },
+  {
+   "name": "Erde",
+   "durchmesser": 12756,
+   "abstand": 149.6,
+   "umlaufzeit": 365.2,
+   "tageslaenge": 24.0,
+   "temperatur": 15,
+   "farbe": "#3a7bd5"
+  },
+  {
+   "name": "Mars",
+   "durchmesser": 6792,
+   "abstand": 228.0,
+   "umlaufzeit": 687.0,
+   "tageslaenge": 24.7,
+   "temperatur": -65,
+   "farbe": "#c1440e"
+  },
+  {
+   "name": "Jupiter",
+   "durchmesser": 142984,
+   "abstand": 778.5,
+   "umlaufzeit": 4331,
+   "tageslaenge": 9.9,
+   "temperatur": -110,
+   "farbe": "#d8a66b"
+  },
+  {
+   "name": "Saturn",
+   "durchmesser": 120536,
+   "abstand": 1432.0,
+   "umlaufzeit": 10747,
+   "tageslaenge": 10.7,
+   "temperatur": -140,
+   "farbe": "#e8d29a"
+  },
+  {
+   "name": "Uranus",
+   "durchmesser": 51118,
+   "abstand": 2867.0,
+   "umlaufzeit": 30589,
+   "tageslaenge": 17.2,
+   "temperatur": -195,
+   "farbe": "#8fd3e0"
+  },
+  {
+   "name": "Neptun",
+   "durchmesser": 49528,
+   "abstand": 4515.0,
+   "umlaufzeit": 59800,
+   "tageslaenge": 16.1,
+   "temperatur": -200,
+   "farbe": "#4b6fd8"
+  }
+ ]
+}

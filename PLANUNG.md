@@ -10,7 +10,7 @@ Stand: Dezember 2026. Grundlage ist ein Rundgang durch [The Coding Train](https:
 | Side Track *Video Games* | Module 12–15 (Spieleklassiker) | ✅ |
 | *The Nature of Code* (Vektoren, Kräfte, Schwingungen, Partikel, Agenten, zelluläre Automaten, Fraktale, genetische Algorithmen, neuronale Netze) | Blöcke A–C | ✅ |
 | Side Tracks *Noise*, *Algorithmic Botany*, *Topics in Native JavaScript* | Block B | ✅ |
-| Side Tracks *Pixels*, *WebGL*, *Sound*, *p5.js 2.0*, *Working with Data and APIs* | Block D | ⬜ |
+| Side Tracks *Pixels*, *WebGL*, *Sound*, *p5.js 2.0*, *Working with Data and APIs* | Block D | ✅ |
 | *ml5.js*, *Neural Networks*, *Transformers.js* | vorerst nicht | – |
 
 Wie bisher orientiert sich nur die Themenfolge an den Vorbildern. Texte, Beispiele und Übungen sind eigenständig geschrieben.
@@ -56,26 +56,30 @@ Ohne Zusatzbibliothek, läuft deshalb unverändert in JupyterLite.
 
 ## Block D – Medien (50–53)
 
-Braucht vorher technische Arbeit an `p5magic.py` (siehe unten).
+Nutzt die Erweiterungen von `p5magic.py` (siehe unten). Bilder und Daten liegen im Ordner `medien` und werden über jsDelivr aus dem Repository geladen.
 
-| Nr. | Modul | Inhalt |
-|---|---|---|
-| 50 | Pixel und Bilder | Pixel-Array, Filter, Bildeffekte |
-| 51 | 3D mit WebGL | Körper, Licht, Material, Kamera |
-| 52 | Klang | Töne erzeugen und analysieren |
-| 53 | Daten und `async`/`await` | JSON laden, öffentliche APIs, Laden in p5.js 2 |
+| Nr. | Modul | Inhalt | Abschlussprojekt | Stand |
+|---|---|---|---|---|
+| 50 | Pixel und Bilder | Pixel-Array, `loadImage` mit `await`, Filter, eigene Bildeffekte, Kamera | Fotokabine | ✅ |
+| 51 | 3D mit WebGL | Körper, Licht, Material, eigene Formen, Kamera, Texturen | Gleiterflug | ✅ |
+| 52 | Klang | Oszillator, Hüllkurve, Tonleiter, FFT, Mikrofon (p5.sound) | Schrittsequenzer | ✅ |
+| 53 | Daten und `async`/`await` | JSON, Promises, Fehlerbehandlung, Open-Meteo, USGS-Erdbeben | Erdbebenkarte | ✅ |
 
 ## Technische Hürden der Sketch-Umgebung
 
-Einschätzungen anhand von `p5magic.py`, noch nicht getestet:
+Gelöst für Block D, geprüft in Chromium (direkt, als eingebettetes iframe und in JupyterLite):
 
-| Thema | Problem | Mögliche Lösung |
+| Thema | Problem | Lösung |
 |---|---|---|
-| Zusatzbibliotheken (p5.sound, matter.js, ml5.js) | `%%p5` lädt nur p5.js | Option wie `%%p5 400 400 --mit sound` |
-| Webcam und Mikrofon | Sandbox-iframe ohne Kamera-/Mikrofon-Freigabe | `allow="camera; microphone"`, Verhalten in JupyterLite prüfen |
-| `localStorage` | in der Sandbox ohne `allow-same-origin` gesperrt | vermeiden oder erklären |
-| Bilder und Daten laden | nur Quellen mit CORS; Dateien neben dem Notebook sind nicht per URL erreichbar | eigene oder offene Quellen mit CORS |
-| Klang starten | Browser erlauben Ton erst nach einer Nutzeraktion | im Modul erklären |
+| Zusatzbibliotheken | `%%p5` lud nur p5.js | `--mit sound` lädt p5.sound 0.4 (auf Tone.js aufgebaut, für p5.js 2); auch beliebige https-Adressen |
+| Webcam und Mikrofon | `getUserMedia` verweigert Seiten ohne eigenen Ursprung („Invalid security origin“), eine `allow`-Freigabe allein reicht nicht | `--kamera` / `--mikrofon` setzen `allow-same-origin` und `allow="camera"` bzw. `"microphone"`, nur für diese Zelle |
+| Bilder speichern | `save()` in der Sandbox blockiert | `allow-downloads` immer gesetzt |
+| `localStorage` | in der Sandbox ohne `allow-same-origin` gesperrt | in Block D nicht verwendet |
+| Bilder und Daten laden | nur Quellen mit CORS; Dateien neben dem Notebook sind nicht per URL erreichbar | eigene Dateien über jsDelivr (`cdn.jsdelivr.net/gh/…@main/medien/…`), öffentliche Schnittstellen mit CORS (Open-Meteo, USGS) |
+| Klang starten | Browser erlauben Ton erst nach einer Nutzeraktion | im Modul erklärt, Sketches starten Ton beim ersten Klick |
+| Fehler aus Bibliotheken | Meldungen vor dem Aufbau der Ausgabezeile gingen verloren, Tone.js schrieb ein Banner in jede Ausgabe | Meldungen werden gepuffert, `%c`-Formatierung entfernt, `TONE_SILENCE_LOGGING` gesetzt |
+
+Noch offen: Open-Meteo und USGS ließen sich aus der Entwicklungsumgebung nicht erreichen. Die Module 53 Teil 4–6 sind gegen nachgebaute Antworten im dokumentierten Format getestet und sollten nach dem Veröffentlichen einmal mit echten Daten ausprobiert werden.
 
 ## Reihenfolge
 
@@ -83,6 +87,6 @@ Einschätzungen anhand von `p5magic.py`, noch nicht getestet:
 2. Block B (30–35), unabhängig von A
 3. Block C (40–42)
 4. `p5magic.py` erweitern (Bibliotheken, Kamera, Mikrofon), danach Block D
-5. ml5.js mit Webcam nur, wenn Punkt 4 zuverlässig in JupyterLite funktioniert
+5. ml5.js mit Webcam: technisch jetzt möglich (`--mit <Adresse> --kamera`), inhaltlich noch nicht geplant
 
 Jeder Block wird ein Pull Request. Jedes Modul wird vor dem Commit als Notebook ausgeführt, und jeder Sketch wird im Browser geprüft.

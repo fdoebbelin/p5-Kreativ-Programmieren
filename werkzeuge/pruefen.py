@@ -55,6 +55,11 @@ def main(dateien):
     lektionen = [Path(d) for d in dateien] or sorted(KURS.glob("[0-9][0-9] *.md"))
     optionen = webdriver.FirefoxOptions()
     optionen.add_argument("-headless")
+    # Für Sketches mit --kamera, --mikrofon und --mit sound: Firefox liefert
+    # ein Testbild und einen Testton, ohne nachzufragen, und spielt Klang ab.
+    optionen.set_preference("media.navigator.streams.fake", True)
+    optionen.set_preference("media.navigator.permission.disabled", True)
+    optionen.set_preference("media.autoplay.default", 0)
     browser = webdriver.Firefox(options=optionen)
     fehler = 0
     try:
@@ -74,7 +79,7 @@ def main(dateien):
             print(f"{lektion.name}: {arten}, {len(funde)} Sketches")
             for nummer, args, code in funde:
                 with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as datei:
-                    datei.write(sketch_html(code, args.breite, args.hoehe, args.version))
+                    datei.write(sketch_html(code, args.breite, args.hoehe, args.version, args.mit))
                 browser.get(Path(datei.name).as_uri())
                 time.sleep(1.5)
                 interagieren(browser)
