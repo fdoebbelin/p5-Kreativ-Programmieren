@@ -8,7 +8,7 @@ Stand: Dezember 2026. Grundlage ist ein Rundgang durch [The Coding Train](https:
 |---|---|---|
 | *Code! Programming with p5.js* (Variablen bis Arrays) | Lektionen 00–11 | ✅ |
 | Side Track *Video Games* | Module 12–15 (Spieleklassiker) | ✅ |
-| *The Nature of Code* (Vektoren, Kräfte, Schwingungen, Partikel, Agenten, zelluläre Automaten, Fraktale, genetische Algorithmen, neuronale Netze) | Blöcke A–C | A und B ✅, C ⬜ |
+| *The Nature of Code* (Vektoren, Kräfte, Schwingungen, Partikel, Agenten, zelluläre Automaten, Fraktale, genetische Algorithmen, neuronale Netze) | Blöcke A–C | ✅ |
 | Side Tracks *Noise*, *Algorithmic Botany*, *Topics in Native JavaScript* | Block B | ✅ |
 | Side Tracks *Pixels*, *WebGL*, *Sound*, *p5.js 2.0*, *Working with Data and APIs* | Block D | ⬜ |
 | *ml5.js*, *Neural Networks*, *Transformers.js* | vorerst nicht | – |
@@ -48,11 +48,11 @@ Grundlage für die Blöcke B und C, braucht keine Änderung an `p5magic.py`.
 
 Ohne Zusatzbibliothek, läuft deshalb unverändert in JupyterLite.
 
-| Nr. | Modul | Inhalt |
-|---|---|---|
-| 40 | Genetische Algorithmen | Fitness, Auswahl, Kreuzung, Mutation; Agenten lernen, ein Ziel zu erreichen |
-| 41 | Das Perzeptron | Punkte klassifizieren, Lernen sichtbar machen |
-| 42 | Neuronale Netze | mehrschichtiges Netz, XOR-Problem, Training sichtbar |
+| Nr. | Modul | Inhalt | Abschlussprojekt | Stand |
+|---|---|---|---|---|
+| 40 | Genetische Algorithmen | Fitness, Auswahl, Kreuzung, Mutation; Agenten lernen, ein Ziel zu erreichen | Kluge Raketen | ✅ |
+| 41 | Das Perzeptron | Punkte klassifizieren, Lernen sichtbar machen | Perzeptron zum Anfassen | ✅ |
+| 42 | Neuronale Netze | mehrschichtiges Netz, XOR-Problem, Training sichtbar, Neuroevolution | Fahrzeuge lernen fahren | ✅ |
 
 ## Block D – Medien (50–53)
 
