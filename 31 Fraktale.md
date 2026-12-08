@@ -406,10 +406,10 @@ let garten = [];
 
 function pflanzen() {
   garten = [
-    new Pflanze(110, "X", { X: "F+[[X]-X]-F[-FX]+X", F: "FF" }, 22, 5, 3.2, color(70, 140, 60)),
-    new Pflanze(290, "F", { F: "F[+F]F[-F][F]" }, 20, 4, 6, color(120, 90, 40)),
-    new Pflanze(450, "X", { X: "F[+X][-X]FX", F: "FF" }, 26, 5, 3.5, color(40, 120, 90)),
-    new Pflanze(600, "F", { F: "FF-[-F+F+F]+[+F-F-F]" }, 22, 3, 7, color(90, 150, 40)),
+    new Pflanze(110, "X", { X: "F+[[X]-X]-F[-FX]+X", F: "FF" }, 22, 5, 5, color(70, 140, 60)),
+    new Pflanze(290, "F", { F: "F[+F]F[-F][F]" }, 20, 4, 9, color(120, 90, 40)),
+    new Pflanze(430, "X", { X: "F[+X][-X]FX", F: "FF" }, 26, 5, 5, color(40, 120, 90)),
+    new Pflanze(605, "F", { F: "FF-[-F+F+F]+[+F-F-F]" }, 22, 3, 9, color(90, 150, 40)),
   ];
 }
 
