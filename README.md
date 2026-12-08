@@ -69,6 +69,17 @@ Drei Module über Programme, die selbst eine Lösung finden, statt sie vorgegebe
 | 41 | Das Perzeptron | Perzeptron zum Anfassen | gewichtete Summe, überwachtes Lernen, Lernrate, Bias, Grenze bei XOR |
 | 42 | Neuronale Netze | Fahrzeuge lernen fahren | versteckte Schicht, Sigmoid, Vorwärtsdurchlauf, Backpropagation, Neuroevolution |
 
+### Medien
+
+Vier Module über Bilder, Raum, Klang und Daten aus dem Netz. Sie nutzen die Optionen `--mit sound`, `--kamera` und `--mikrofon` von `%%p5` (siehe unten) und laden Bilder und Daten aus dem Ordner [`medien`](medien/QUELLEN.md). Eine Internetverbindung ist nötig.
+
+| Nr. | Modul | Abschlussprojekt | Inhalt |
+|---|---|---|---|
+| 50 | Pixel und Bilder | Fotokabine | Pixel-Array, `loadImage` mit `await`, Filter, eigene Bildeffekte, Mosaik und Rasterdruck, Kamera |
+| 51 | 3D mit WebGL | Gleiterflug | Körper, Transformationen im Raum, Licht und Material, `TRIANGLE_STRIP`, Kamera, Texturen |
+| 52 | Klang | Schrittsequenzer | Oszillator, Frequenz, Wellenformen, Hüllkurve (ADSR), MIDI-Nummern, FFT, Mikrofon |
+| 53 | Daten und `async`/`await` | Erdbebenkarte | JSON, Promises, `try`/`catch`, `Promise.all`, Wetter-Schnittstelle, GeoJSON, Kartenprojektion |
+
 ## Direkt im Browser, ohne Installation
 
 Der Kurs steht als [JupyterLite](https://jupyterlite.readthedocs.io/)-Seite auf GitHub Pages bereit:
@@ -127,6 +138,9 @@ function draw() {
 - Jeder Sketch läuft in einem eigenen, abgeschotteten iframe, Sketches beeinflussen sich also nicht gegenseitig.
 - Ausgaben von `print()` und `console.log()` sowie Fehlermeldungen erscheinen unter der Leinwand.
 - Verwendet wird die aktuelle p5.js-Version 2. Mit `%%p5 400 300 --version 1.11` lässt sich eine andere Version wählen.
+- `--mit sound` lädt zusätzlich die Bibliothek p5.sound. Statt `sound` geht auch die vollständige https-Adresse einer anderen Bibliothek; mehrere werden durch Kommas getrennt oder mit mehreren `--mit` angegeben.
+- `--kamera` und `--mikrofon` erlauben dem Sketch, Kamera (`createCapture`) und Mikrofon (`p5.AudioIn`) anzufragen. Der Browser fragt dann nach der Erlaubnis. Weil Browser Seiten ohne eigenen Ursprung keinen Zugriff auf diese Geräte geben, läuft ein solcher Sketch mit dem Ursprung der Notebook-Seite (`allow-same-origin`). Ohne die Optionen bleibt er davon getrennt. Manche Umgebungen, etwa Editoren mit eingebetteter Notebook-Ansicht, sperren Kamera und Mikrofon ganz.
+- Mit `save()` oder `saveCanvas()` gespeicherte Bilder landen im Download-Ordner.
 
 Wer ohne Jupyter arbeiten will, kopiert den Inhalt einer `%%p5`-Zelle (ohne die erste Zeile) in den [p5.js-Editor](https://editor.p5js.org/).
 
