@@ -5,3 +5,7 @@ __pycache__/
 _site/
 _lite_inhalt/
 .jupyterlite.doit.db
+
+# Prüfung (werkzeuge/pruefen.py)
+pruefung/
+.pruefseiten/

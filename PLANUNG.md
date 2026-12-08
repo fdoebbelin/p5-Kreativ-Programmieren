@@ -89,4 +89,4 @@ Noch offen: Open-Meteo und USGS ließen sich aus der Entwicklungsumgebung nicht 
 4. `p5magic.py` erweitern (Bibliotheken, Kamera, Mikrofon), danach Block D
 5. ml5.js mit Webcam: technisch jetzt möglich (`--mit <Adresse> --kamera`), inhaltlich noch nicht geplant
 
-Jeder Block wird ein Pull Request. Jedes Modul wird vor dem Commit als Notebook ausgeführt, und jeder Sketch wird im Browser geprüft.
+Jeder Block wird ein Pull Request. Jedes Modul wird vor dem Commit als Notebook ausgeführt, und jeder Sketch wird im Browser geprüft. Seit Dezember 2026 übernimmt das der Workflow „Lektionen prüfen“ (`werkzeuge/pruefen.py`) bei jedem Pull Request automatisch, in Chromium und Firefox.

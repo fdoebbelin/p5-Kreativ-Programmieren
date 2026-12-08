@@ -150,11 +150,16 @@ Wer ohne Jupyter arbeiten will, kopiert den Inhalt einer `%%p5`-Zelle (ohne die 
 
 ## Lektionen prüfen
 
-Das Prüfskript führt jede Lektion als Notebook aus, lädt alle Sketches in einem headless Firefox, bewegt die Maus, klickt, drückt Tasten und meldet jeden Fehler:
+Das Prüfskript führt jede Lektion als Notebook aus. Dann lädt es jeden Sketch genau so, wie er im Notebook erscheint, als iframe in einem headless Browser. Dort bewegt es die Maus, klickt, drückt Tasten und meldet jeden Fehler, der unter der Leinwand erscheint. Dateien aus `medien/` kommen dabei aus dem Arbeitsordner statt von jsDelivr, und Kamera und Mikrofon liefern ein Testbild und einen Testton.
 
 ```sh
+uv run --group pruefen playwright install chromium   # einmalig
 uv run --group pruefen python werkzeuge/pruefen.py
 ```
+
+Einzelne Lektionen prüft `werkzeuge/pruefen.py "13 Spieleklassiker Schlange.md"`, Firefox statt Chromium `--browser firefox`. Bilder der fehlerhaften Sketches landen im Ordner `pruefung/`.
+
+Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“), in Chromium und in Firefox. Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs listet alle Lektionen auf. Der Firefox-Lauf blockiert vorerst keinen Merge, bis er sich als zuverlässig erwiesen hat.
 
 Lesebeispiele, die nicht ausgeführt werden sollen, stehen in ```` ```javascript ````-Blöcken innerhalb von `<!-- #region -->` … `<!-- #endregion -->`. Sonst würde Jupytext daraus eine ausführbare Zelle machen. `werkzeuge/lesebeispiele.py` setzt die Markierungen automatisch.
 
