@@ -35,6 +35,11 @@ jobs:
           enable-cache: true
       - name: Browser installieren
         run: uv run --group pruefen playwright install --with-deps ${{ matrix.browser }}
+      # Chromium bringt für WebGL einen eigenen Software-Renderer mit. Firefox
+      # braucht ohne Grafikkarte dafür Mesa (llvmpipe).
+      - name: Software-OpenGL für Firefox
+        if: matrix.browser == 'firefox'
+        run: sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgles2
       - name: Lektionen prüfen
         run: uv run --group pruefen python werkzeuge/pruefen.py --browser ${{ matrix.browser }}
       - name: Bilder fehlerhafter Sketches hochladen
