@@ -23,6 +23,17 @@ Die Lektionen sind Markdown-Dateien, die JupyterLab direkt als Notebook öffnet.
 
 Jede Lektion endet mit Übungen und einer leeren Zelle zum Ausprobieren.
 
+### Spieleklassiker
+
+Vier Module bauen bekannte Spielprinzipien Schritt für Schritt nach, so wie Lektion 10. Sie setzen die Lektionen 00 bis 11 voraus und sind untereinander unabhängig.
+
+| Nr. | Modul | Spielprinzip | Inhalt |
+|---|---|---|---|
+| 12 | Ballduell | Tennis für zwei an einer Tastatur | `keyIsDown`, Abprallen, Abprallwinkel, Tempo begrenzen |
+| 13 | Schlange | Schlange frisst und wächst im Raster | Raster, Vektoren, Array als Warteschlange (`unshift`/`pop`), `frameRate` |
+| 14 | Mauerbrecher | Ball räumt eine Mauer ab | verschachtelte Schleifen, Kreis-Rechteck-Kollision, Winkel mit `sin`/`cos`, Spielzustände, HSB-Farben |
+| 15 | Felsen im All | Raumschiff zerlegt Felsbrocken | Position, Geschwindigkeit und Beschleunigung als Vektoren, Drehen, Rand-Umbruch, `beginShape`, Zerfall |
+
 ## Direkt im Browser, ohne Installation
 
 Der Kurs steht als [JupyterLite](https://jupyterlite.readthedocs.io/)-Seite auf GitHub Pages bereit:
