@@ -59,6 +59,9 @@ CHROMIUM_ARGS = [
     "--autoplay-policy=no-user-gesture-required",
 ]
 FIREFOX_PREFS = {
+    # Ohne Grafikkarte (etwa auf GitHub-Rechnern) sperrt Firefox WebGL, weil
+    # er dem Software-Renderer nicht traut. Für die Module 50 und 51 nötig.
+    "webgl.force-enabled": True,
     "media.navigator.streams.fake": True,
     "media.navigator.permission.disabled": True,
     "media.autoplay.default": 0,
