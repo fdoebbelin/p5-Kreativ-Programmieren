@@ -779,7 +779,7 @@ function draw() {
 }
 ```
 
-In den ersten Generationen fahren fast alle Fahrzeuge geradeaus von der Strecke. Nach einigen Generationen schaffen die ersten die erste Kurve, und meist nach 10 bis 30 Generationen fährt eines mehrere Runden. Niemand hat dem Netz gesagt, dass es bei kurzem linkem Sensor nach rechts lenken soll. Diese Regel steckt jetzt in seinen Gewichten.
+In den ersten Generationen fahren fast alle Fahrzeuge geradeaus von der Strecke. Nach wenigen Generationen schaffen die ersten die erste Kurve, und oft fährt schon vor der zehnten Generation eines mehrere Runden. Niemand hat dem Netz gesagt, dass es bei kurzem linkem Sensor nach rechts lenken soll. Diese Regel steckt jetzt in seinen Gewichten.
 
 ## Übung
 
