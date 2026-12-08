@@ -49,12 +49,14 @@ BILDER = KURS / "pruefung"
 MEDIEN_URL = re.compile(r"^https://cdn\.jsdelivr\.net/gh/[^/]+/p5-Kreativ-Programmieren@main/(medien/.+)$")
 IN_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
-# Gleichzeitig geöffnete Seiten. Mehr spart kaum Zeit, weil jeder Sketch ohnehin
-# eine Weile laufen muss, und macht Zeitmessungen in den Sketches ungenauer.
-PARALLEL = 4
+# Gleichzeitig geöffnete Seiten: höchstens 4 und nicht mehr als Prozessorkerne.
+# Ohne Grafikkarte zeichnet der Prozessor auch WebGL, und schwere 3D-Sketches
+# brauchen dann einen Kern für sich. Mit Fenster (--fenster) bremst der
+# Browser Tabs im Hintergrund aus; dann wird nur eine Seite zur Zeit geprüft.
+PARALLEL = max(1, min(4, os.cpu_count() or 1))
 # Höchstdauer für einen Sketch. Hängt einer (etwa in einer Endlosschleife),
 # zählt er als Fehler, und die Prüfung geht mit den übrigen weiter.
-ZEITLIMIT = 60
+ZEITLIMIT = 120
 
 CHROMIUM_ARGS = [
     "--use-fake-ui-for-media-stream",
@@ -216,7 +218,7 @@ async def im_browser(browsername, aufgaben, fenster=False):
                 browser = await pw.chromium.launch(headless=not fenster, args=CHROMIUM_ARGS)
             kontext = await browser.new_context(viewport={"width": 1000, "height": 900})
             await kontext.route(MEDIEN_URL, medien_umleiten)
-            sperre = asyncio.Semaphore(PARALLEL)
+            sperre = asyncio.Semaphore(1 if fenster else PARALLEL)
             fertig = 0
 
             async def eins(name, lektion, sketch):

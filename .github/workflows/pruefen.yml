@@ -20,7 +20,7 @@ jobs:
   pruefen:
     name: Prüfen (${{ matrix.browser }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     # Firefox ist neu dabei und soll erst zeigen, dass er zuverlässig läuft.
     # Bis dahin meldet er Fehler, blockiert aber keinen Merge.
     continue-on-error: ${{ matrix.browser == 'firefox' }}
