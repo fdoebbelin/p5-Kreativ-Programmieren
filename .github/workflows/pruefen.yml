@@ -1,7 +1,9 @@
 name: Lektionen prüfen
 
-# Führt jede Lektion als Notebook aus und lädt jeden Sketch im Browser
+# Führt jede Lektion als Notebook aus und lädt jeden Sketch in Chromium
 # (werkzeuge/pruefen.py). Fehler erscheinen als Anmerkung an der Datei.
+# Firefox ist nicht dabei: Headless und ohne Grafikkarte bekommt er kein
+# WebGL, die Module 50 und 51 würden also immer scheitern.
 
 on:
   pull_request:
@@ -18,39 +20,22 @@ concurrency:
 
 jobs:
   pruefen:
-    name: Prüfen (${{ matrix.browser }})
+    name: Prüfen (Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    # Firefox ist neu dabei und soll erst zeigen, dass er zuverlässig läuft.
-    # Bis dahin meldet er Fehler, blockiert aber keinen Merge.
-    continue-on-error: ${{ matrix.browser == 'firefox' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, firefox]
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
       - name: Browser installieren
-        run: uv run --group pruefen playwright install --with-deps ${{ matrix.browser }}
-      # Chromium bringt für WebGL einen eigenen Software-Renderer mit. Firefox
-      # kann headless kein WebGL und läuft deshalb mit Fenster auf einem
-      # virtuellen Bildschirm (Xvfb), gezeichnet von Mesa (llvmpipe).
-      - name: Virtueller Bildschirm und Software-OpenGL für Firefox
-        if: matrix.browser == 'firefox'
-        run: sudo apt-get install -y --no-install-recommends xvfb xauth libgl1 libgl1-mesa-dri libegl1
-      - name: Lektionen prüfen (Chromium)
-        if: matrix.browser == 'chromium'
-        run: uv run --group pruefen python werkzeuge/pruefen.py --browser chromium
-      - name: Lektionen prüfen (Firefox)
-        if: matrix.browser == 'firefox'
-        run: xvfb-run -a uv run --group pruefen python werkzeuge/pruefen.py --browser firefox --fenster
+        run: uv run --group pruefen playwright install --with-deps chromium
+      - name: Lektionen prüfen
+        run: uv run --group pruefen python werkzeuge/pruefen.py
       - name: Bilder fehlerhafter Sketches hochladen
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: pruefung-${{ matrix.browser }}
+          name: pruefung
           path: pruefung/
           if-no-files-found: ignore

@@ -159,7 +159,7 @@ uv run --group pruefen python werkzeuge/pruefen.py
 
 Einzelne Lektionen prüft `werkzeuge/pruefen.py "13 Spieleklassiker Schlange.md"`, Firefox statt Chromium `--browser firefox`. Bilder der fehlerhaften Sketches landen im Ordner `pruefung/`.
 
-Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“), in Chromium und in Firefox. Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs listet alle Lektionen auf. Der Firefox-Lauf blockiert vorerst keinen Merge, bis er sich als zuverlässig erwiesen hat.
+Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“, in Chromium). Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs listet alle Lektionen auf. Hängt ein Sketch länger als zwei Minuten, etwa in einer Endlosschleife, zählt er als Fehler. Firefox läuft dort nicht mit: Ohne Grafikkarte bekommt er headless kein WebGL.
 
 Lesebeispiele, die nicht ausgeführt werden sollen, stehen in ```` ```javascript ````-Blöcken innerhalb von `<!-- #region -->` … `<!-- #endregion -->`. Sonst würde Jupytext daraus eine ausführbare Zelle machen. `werkzeuge/lesebeispiele.py` setzt die Markierungen automatisch.
 

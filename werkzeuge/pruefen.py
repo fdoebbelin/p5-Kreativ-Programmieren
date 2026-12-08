@@ -51,8 +51,7 @@ IN_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
 # Gleichzeitig geöffnete Seiten: höchstens 4 und nicht mehr als Prozessorkerne.
 # Ohne Grafikkarte zeichnet der Prozessor auch WebGL, und schwere 3D-Sketches
-# brauchen dann einen Kern für sich. Mit Fenster (--fenster) bremst der
-# Browser Tabs im Hintergrund aus; dann wird nur eine Seite zur Zeit geprüft.
+# brauchen dann einen Kern für sich.
 PARALLEL = max(1, min(4, os.cpu_count() or 1))
 # Höchstdauer für einen Sketch. Hängt einer (etwa in einer Endlosschleife),
 # zählt er als Fehler, und die Prüfung geht mit den übrigen weiter.
@@ -63,11 +62,10 @@ CHROMIUM_ARGS = [
     "--use-fake-device-for-media-stream",
     "--autoplay-policy=no-user-gesture-required",
 ]
+# Firefox: headless ohne Grafikkarte (etwa auf GitHub-Rechnern) bekommen die
+# WebGL-Sketches der Module 50 und 51 keinen WebGL-Kontext. Auf einem Rechner
+# mit Grafikkarte läuft die Prüfung auch in Firefox vollständig.
 FIREFOX_PREFS = {
-    # Ohne Grafikkarte (etwa auf GitHub-Rechnern) sperrt Firefox WebGL, weil
-    # er dem Software-Renderer nicht traut. Für die Module 50 und 51 nötig,
-    # zusammen mit --fenster: headless legt Firefox gar keinen WebGL-Kontext an.
-    "webgl.force-enabled": True,
     "media.navigator.streams.fake": True,
     "media.navigator.permission.disabled": True,
     "media.autoplay.default": 0,
@@ -196,7 +194,7 @@ async def sketch_pruefen(kontext, seiten, name, sketch):
     return fehler
 
 
-async def im_browser(browsername, aufgaben, fenster=False):
+async def im_browser(browsername, aufgaben):
     """aufgaben: Liste von (lektion, sketch). Liefert {(lektion, zelle): fehler}."""
     ordner = KURS / ".pruefseiten"
     ordner.mkdir(exist_ok=True)
@@ -213,12 +211,12 @@ async def im_browser(browsername, aufgaben, fenster=False):
     try:
         async with async_playwright() as pw:
             if browsername == "firefox":
-                browser = await pw.firefox.launch(headless=not fenster, firefox_user_prefs=FIREFOX_PREFS)
+                browser = await pw.firefox.launch(firefox_user_prefs=FIREFOX_PREFS)
             else:
-                browser = await pw.chromium.launch(headless=not fenster, args=CHROMIUM_ARGS)
+                browser = await pw.chromium.launch(args=CHROMIUM_ARGS)
             kontext = await browser.new_context(viewport={"width": 1000, "height": 900})
             await kontext.route(MEDIEN_URL, medien_umleiten)
-            sperre = asyncio.Semaphore(1 if fenster else PARALLEL)
+            sperre = asyncio.Semaphore(PARALLEL)
             fertig = 0
 
             async def eins(name, lektion, sketch):
@@ -273,9 +271,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("lektionen", nargs="*", type=Path)
     parser.add_argument("--browser", choices=["chromium", "firefox"], default="chromium")
-    parser.add_argument("--fenster", action="store_true",
-                        help="Browser mit Fenster starten. Headless Firefox kann kein WebGL; "
-                             "auf Rechnern ohne Bildschirm mit xvfb-run kombinieren.")
     args = parser.parse_args()
     lektionen = args.lektionen or sorted(KURS.glob("[0-9][0-9] *.md"))
     start = time.monotonic()
@@ -290,7 +285,7 @@ def main():
               + (f", {len(f)} Fehler" if f else ""), flush=True)
 
     print(f"\nBrowser ({args.browser}): {len(aufgaben)} Sketches …", flush=True)
-    ergebnisse = asyncio.run(im_browser(args.browser, aufgaben, args.fenster))
+    ergebnisse = asyncio.run(im_browser(args.browser, aufgaben))
 
     gesamt = 0
     zeilen = []
