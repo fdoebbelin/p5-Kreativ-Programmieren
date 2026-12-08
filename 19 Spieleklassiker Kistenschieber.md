@@ -1260,14 +1260,14 @@ function zeichneRoboter(x, y) {
 
 1. Baue ein eigenes, fünftes Level und hänge es an `LEVELS` an. Achte darauf, dass es gleich viele Kisten und Ziele hat und rundherum von Wänden umschlossen ist.
 2. Erkenne festsitzende Kisten: Steht eine Kiste **nicht** auf einem Ziel und berührt sie zwei Wände über Eck, kann sie nie wieder bewegt werden. Färbe solche Kisten rot.
-3. Zeige unten eine Leiste mit allen Leveln. Gelöste Level bekommen einen Haken und ihren Bestwert.
+3. Speichere die Bestwerte dauerhaft: `storeItem("bestwerte-kisten", bestwerte)` nach jedem gelösten Level, `getItem` in `setup`. `storeItem` kann ganze Arrays speichern. Damit das erlaubt ist, hat die leere Zelle unten schon `--speichern` in der ersten Zeile. Zeige dann in der Anzeige oben, wie viele Level schon einmal gelöst wurden.
 4. Bonus: Lass den Roboter und die Kisten weich von Feld zu Feld gleiten, statt zu springen. Tipp: Jedes Objekt bekommt zusätzlich eine Anzeigeposition, die in jedem Bild mit `lerp` ein Stück auf die echte Position zurückt.
 
 ```python
-%%p5 480 400
+%%p5 480 440 --speichern
 // Kopiere das fertige Spiel hierher und erweitere es.
 function setup() {
-  createCanvas(480, 400);
+  createCanvas(480, 440);
 }
 
 function draw() {

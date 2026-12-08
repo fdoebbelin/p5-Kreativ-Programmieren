@@ -1,7 +1,9 @@
 name: Lektionen prüfen
 
-# Führt jede Lektion als Notebook aus und lädt jeden Sketch im Browser
+# Führt jede Lektion als Notebook aus und lädt jeden Sketch in Chromium
 # (werkzeuge/pruefen.py). Fehler erscheinen als Anmerkung an der Datei.
+# Firefox ist nicht dabei: Headless und ohne Grafikkarte bekommt er kein
+# WebGL, die Module 50 und 51 würden also immer scheitern.
 
 on:
   pull_request:
@@ -18,29 +20,22 @@ concurrency:
 
 jobs:
   pruefen:
-    name: Prüfen (${{ matrix.browser }})
+    name: Prüfen (Chromium)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Firefox ist neu dabei und soll erst zeigen, dass er zuverlässig läuft.
-    # Bis dahin meldet er Fehler, blockiert aber keinen Merge.
-    continue-on-error: ${{ matrix.browser == 'firefox' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, firefox]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
       - name: Browser installieren
-        run: uv run --group pruefen playwright install --with-deps ${{ matrix.browser }}
+        run: uv run --group pruefen playwright install --with-deps chromium
       - name: Lektionen prüfen
-        run: uv run --group pruefen python werkzeuge/pruefen.py --browser ${{ matrix.browser }}
+        run: uv run --group pruefen python werkzeuge/pruefen.py
       - name: Bilder fehlerhafter Sketches hochladen
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: pruefung-${{ matrix.browser }}
+          name: pruefung
           path: pruefung/
           if-no-files-found: ignore

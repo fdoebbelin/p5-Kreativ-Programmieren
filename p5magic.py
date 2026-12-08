@@ -16,8 +16,9 @@ Zusatzbibliotheken lädt die Option ``--mit``, etwa ``%%p5 400 300 --mit sound``
 für p5.sound. Statt eines Namens aus ``BIBLIOTHEKEN`` geht auch eine
 vollständige https-Adresse. ``--kamera`` und ``--mikrofon`` erlauben dem
 Sketch, Kamera (``createCapture``) und Mikrofon (``p5.AudioIn``) anzufragen;
-der Browser fragt dann wie gewohnt nach der Erlaubnis. Bilder speichern
-(``save``) geht immer.
+der Browser fragt dann wie gewohnt nach der Erlaubnis. ``--speichern``
+erlaubt ``storeItem`` und ``getItem``: Werte wie ein Rekord bleiben dann auch
+nach dem Neuladen erhalten. Bilder speichern (``save``) geht immer.
 """
 
 import argparse
@@ -44,6 +45,45 @@ SANDBOX = "allow-scripts allow-downloads"
 # der Notebook-Seite (allow-same-origin) und die passende Freigabe. Ohne
 # diese Optionen bleibt er von der Notebook-Seite getrennt.
 GERAETE = {"kamera": "camera", "mikrofon": "microphone"}
+
+# Mit --speichern darf der Sketch localStorage benutzen. Auch dafür braucht er
+# den Ursprung der Notebook-Seite und teilt sich mit ihr den Speicher. Damit
+# er deren Einträge weder sieht noch löscht (clearStorage() leert sonst alles),
+# bekommt er einen eigenen Bereich: Jeder Schlüssel erhält ein Präfix.
+_SPEICHER = """<script>
+(function () {
+  const echt = window.localStorage;
+  const P = "p5-sketch:";
+  const eigene = () => Object.keys(echt).filter((k) => k.startsWith(P));
+  const methoden = {
+    getItem: (k) => echt.getItem(P + k),
+    setItem: (k, v) => echt.setItem(P + k, String(v)),
+    removeItem: (k) => echt.removeItem(P + k),
+    clear: () => eigene().forEach((k) => echt.removeItem(k)),
+    key: (i) => { const k = eigene()[i]; return k === undefined ? null : k.slice(P.length); },
+  };
+  // Ein Proxy, damit auch Object.keys(localStorage) und localStorage.x
+  // nur die eigenen Einträge zeigen (p5 sucht so in clearStorage()).
+  const speicher = new Proxy(methoden, {
+    get: (ziel, name) => {
+      if (name === "length") return eigene().length;
+      if (name in ziel || typeof name !== "string") return ziel[name];
+      return echt.getItem(P + name) ?? undefined;
+    },
+    set: (ziel, name, wert) => { echt.setItem(P + name, String(wert)); return true; },
+    has: (ziel, name) => name in ziel || echt.getItem(P + name) !== null,
+    deleteProperty: (ziel, name) => { echt.removeItem(P + name); return true; },
+    ownKeys: () => eigene().map((k) => k.slice(P.length)),
+    getOwnPropertyDescriptor: (ziel, name) => {
+      const wert = echt.getItem(P + name);
+      if (wert === null) return undefined;
+      return { value: wert, enumerable: true, configurable: true, writable: true };
+    },
+  });
+  Object.defineProperty(window, "localStorage", { value: speicher, configurable: true });
+})();
+</script>
+"""
 
 _RAHMEN = """<!doctype html>
 <html lang="de">
@@ -72,6 +112,9 @@ _RAHMEN = """<!doctype html>
         "manche Umgebungen (etwa Editoren mit eingebetteten Notebooks) sperren ihn ganz.";
     if (fehler.name === "NotFoundError")
       return "Keine Kamera oder kein Mikrofon gefunden.";
+    if (fehler.name === "SecurityError" && /localStorage/.test(fehler.message))
+      return "Speichern (storeItem, getItem) ist nur erlaubt, wenn die erste Zeile der Zelle " +
+        "--speichern enthält, etwa %%p5 400 400 --speichern.";
     return fehler.name && fehler.name !== "Error" ? fehler.name + ": " + fehler.message : fehler.message;
   }}
   // Meldungen, bevor die Ausgabezeile existiert (etwa beim Laden einer
@@ -141,7 +184,7 @@ _RAHMEN = """<!doctype html>
 }})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/p5@{version}/lib/p5.min.js"></script>
-{bibliotheken}</head>
+{speicher}{bibliotheken}</head>
 <body>
 <pre id="ausgabe"></pre>
 <script>
@@ -219,7 +262,7 @@ def _skript_tags(bibliotheken):
     return "".join(tags)
 
 
-def sketch_html(code, breite=400, hoehe=400, version=P5_VERSION, bibliotheken=()):
+def sketch_html(code, breite=400, hoehe=400, version=P5_VERSION, bibliotheken=(), speichern=False):
     """Baut die vollständige HTML-Seite für einen Sketch."""
     sicher = code.replace("</script", "<\\/script")
     return _RAHMEN.format(
@@ -227,18 +270,22 @@ def sketch_html(code, breite=400, hoehe=400, version=P5_VERSION, bibliotheken=()
         ausgabe=AUSGABE_HOEHE,
         code=sicher,
         bibliotheken=_skript_tags(bibliotheken),
+        speicher=_SPEICHER if speichern else "",
     )
 
 
-def sketch_iframe(code, breite=400, hoehe=400, version=P5_VERSION, bibliotheken=(), geraete=()):
+def sketch_iframe(
+    code, breite=400, hoehe=400, version=P5_VERSION, bibliotheken=(), geraete=(), speichern=False
+):
     """Bettet die Sketch-Seite als iframe ein, wie sie im Notebook erscheint.
 
-    ``geraete`` enthält "kamera" und/oder "mikrofon".
+    ``geraete`` enthält "kamera" und/oder "mikrofon". ``speichern`` erlaubt localStorage.
     """
-    seite = html.escape(sketch_html(code, breite, hoehe, version, bibliotheken), quote=True)
+    seite = html.escape(sketch_html(code, breite, hoehe, version, bibliotheken, speichern), quote=True)
     sandbox, freigabe = SANDBOX, ""
-    if geraete:
+    if geraete or speichern:
         sandbox += " allow-same-origin"
+    if geraete:
         freigabe = f'allow="{"; ".join(GERAETE[g] for g in geraete)}" '
     return (
         f'<iframe class="p5-sketch" srcdoc="{seite}" width="{breite + 4}" '
@@ -256,6 +303,7 @@ def _argumente(zeile):
     parser.add_argument("--mit", action="append", default=[])
     parser.add_argument("--kamera", action="store_true")
     parser.add_argument("--mikrofon", action="store_true")
+    parser.add_argument("--speichern", action="store_true")
     args = parser.parse_args(shlex.split(zeile))
     # --mit sound,https://… und --mit sound --mit https://… sind gleichwertig.
     args.mit = [teil.strip() for wert in args.mit for teil in wert.split(",") if teil.strip()]
@@ -267,7 +315,7 @@ def _argumente(zeile):
 class P5Magics(Magics):
     @cell_magic
     def p5(self, zeile, zelle):
-        """%%p5 [breite] [hoehe] [--version X] [--mit sound] [--kamera] [--mikrofon]
+        """%%p5 [breite] [hoehe] [--version X] [--mit sound] [--kamera] [--mikrofon] [--speichern]
 
         Zeigt den Sketch als Leinwand an.
         """
@@ -276,7 +324,7 @@ class P5Magics(Magics):
         # Inhalt, der mit <iframe beginnt ("Consider using IFrame instead").
         # IFrame passt nicht, weil der Sketch als srcdoc im Sandbox-iframe läuft.
         iframe = sketch_iframe(
-            zelle, args.breite, args.hoehe, args.version, args.mit, args.geraete
+            zelle, args.breite, args.hoehe, args.version, args.mit, args.geraete, args.speichern
         )
         display({"text/html": iframe}, raw=True)
 

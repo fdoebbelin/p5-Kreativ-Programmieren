@@ -144,6 +144,7 @@ function draw() {
 - Verwendet wird die aktuelle p5.js-Version 2. Mit `%%p5 400 300 --version 1.11` lässt sich eine andere Version wählen.
 - `--mit sound` lädt zusätzlich die Bibliothek p5.sound. Statt `sound` geht auch die vollständige https-Adresse einer anderen Bibliothek; mehrere werden durch Kommas getrennt oder mit mehreren `--mit` angegeben.
 - `--kamera` und `--mikrofon` erlauben dem Sketch, Kamera (`createCapture`) und Mikrofon (`p5.AudioIn`) anzufragen. Der Browser fragt dann nach der Erlaubnis. Weil Browser Seiten ohne eigenen Ursprung keinen Zugriff auf diese Geräte geben, läuft ein solcher Sketch mit dem Ursprung der Notebook-Seite (`allow-same-origin`). Ohne die Optionen bleibt er davon getrennt. Manche Umgebungen, etwa Editoren mit eingebetteter Notebook-Ansicht, sperren Kamera und Mikrofon ganz.
+- `--speichern` erlaubt `storeItem` und `getItem`. So bleibt etwa ein Rekord auch nach dem Neuladen der Seite erhalten. Auch dafür läuft der Sketch mit dem Ursprung der Notebook-Seite, bekommt aber einen eigenen Speicherbereich: Er sieht nur seine eigenen Einträge, und `clearStorage()` löscht auch nur diese. Alle Sketches mit `--speichern` teilen sich diesen Bereich, deshalb lohnen sich eindeutige Namen wie `"rekord-flatterflug"`.
 - Mit `save()` oder `saveCanvas()` gespeicherte Bilder landen im Download-Ordner.
 
 Wer ohne Jupyter arbeiten will, kopiert den Inhalt einer `%%p5`-Zelle (ohne die erste Zeile) in den [p5.js-Editor](https://editor.p5js.org/).
@@ -159,7 +160,7 @@ uv run --group pruefen python werkzeuge/pruefen.py
 
 Einzelne Lektionen prüft `werkzeuge/pruefen.py "13 Spieleklassiker Schlange.md"`, Firefox statt Chromium `--browser firefox`. Bilder der fehlerhaften Sketches landen im Ordner `pruefung/`.
 
-Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“), in Chromium und in Firefox. Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs listet alle Lektionen auf. Der Firefox-Lauf blockiert vorerst keinen Merge, bis er sich als zuverlässig erwiesen hat.
+Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“, in Chromium). Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs listet alle Lektionen auf. Hängt ein Sketch länger als zwei Minuten, etwa in einer Endlosschleife, zählt er als Fehler. Firefox läuft dort nicht mit: Ohne Grafikkarte bekommt er headless kein WebGL.
 
 Lesebeispiele, die nicht ausgeführt werden sollen, stehen in ```` ```javascript ````-Blöcken innerhalb von `<!-- #region -->` … `<!-- #endregion -->`. Sonst würde Jupytext daraus eine ausführbare Zelle machen. `werkzeuge/lesebeispiele.py` setzt die Markierungen automatisch.
 

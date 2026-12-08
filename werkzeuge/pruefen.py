@@ -49,15 +49,22 @@ BILDER = KURS / "pruefung"
 MEDIEN_URL = re.compile(r"^https://cdn\.jsdelivr\.net/gh/[^/]+/p5-Kreativ-Programmieren@main/(medien/.+)$")
 IN_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
-# Gleichzeitig geöffnete Seiten. Mehr spart kaum Zeit, weil jeder Sketch ohnehin
-# eine Weile laufen muss, und macht Zeitmessungen in den Sketches ungenauer.
-PARALLEL = 4
+# Gleichzeitig geöffnete Seiten: höchstens 4 und nicht mehr als Prozessorkerne.
+# Ohne Grafikkarte zeichnet der Prozessor auch WebGL, und schwere 3D-Sketches
+# brauchen dann einen Kern für sich.
+PARALLEL = max(1, min(4, os.cpu_count() or 1))
+# Höchstdauer für einen Sketch. Hängt einer (etwa in einer Endlosschleife),
+# zählt er als Fehler, und die Prüfung geht mit den übrigen weiter.
+ZEITLIMIT = 120
 
 CHROMIUM_ARGS = [
     "--use-fake-ui-for-media-stream",
     "--use-fake-device-for-media-stream",
     "--autoplay-policy=no-user-gesture-required",
 ]
+# Firefox: headless ohne Grafikkarte (etwa auf GitHub-Rechnern) bekommen die
+# WebGL-Sketches der Module 50 und 51 keinen WebGL-Kontext. Auf einem Rechner
+# mit Grafikkarte läuft die Prüfung auch in Firefox vollständig.
 FIREFOX_PREFS = {
     "media.navigator.streams.fake": True,
     "media.navigator.permission.disabled": True,
@@ -180,7 +187,10 @@ async def sketch_pruefen(kontext, seiten, name, sketch):
             BILDER.mkdir(exist_ok=True)
             await seite.screenshot(path=str(BILDER / f"{Path(name).stem}.png"))
     finally:
-        await seite.close()
+        try:
+            await asyncio.wait_for(seite.close(run_before_unload=False), 10)
+        except Exception:  # noqa: BLE001 – eine hängende Seite bleibt eben offen
+            pass
     return fehler
 
 
@@ -207,17 +217,28 @@ async def im_browser(browsername, aufgaben):
             kontext = await browser.new_context(viewport={"width": 1000, "height": 900})
             await kontext.route(MEDIEN_URL, medien_umleiten)
             sperre = asyncio.Semaphore(PARALLEL)
+            fertig = 0
 
             async def eins(name, lektion, sketch):
+                nonlocal fertig
                 async with sperre:
                     try:
-                        f = await sketch_pruefen(kontext, seiten, name, sketch)
+                        f = await asyncio.wait_for(sketch_pruefen(kontext, seiten, name, sketch), ZEITLIMIT)
+                    except asyncio.TimeoutError:
+                        f = [f"Zeitüberschreitung: keine Reaktion nach {ZEITLIMIT} s (Endlosschleife?)"]
+                        print(f"  Zeitüberschreitung: {lektion.name}, Zelle {sketch['zelle']}", flush=True)
                     except Exception as e:  # noqa: BLE001
                         f = [f"Prüfung gescheitert: {str(e).splitlines()[0]}"]
                     ergebnisse[(lektion, sketch["zelle"])] = f
+                    fertig += 1
+                    if fertig % 25 == 0 or fertig == len(namen):
+                        print(f"  {fertig}/{len(namen)} Sketches geprüft", flush=True)
 
             await asyncio.gather(*(eins(n, l, s) for n, (l, s) in zip(namen, aufgaben)))
-            await browser.close()
+            try:
+                await asyncio.wait_for(browser.close(), 30)
+            except Exception:  # noqa: BLE001
+                pass
     finally:
         seiten.schliessen()
         for name in namen:

@@ -970,14 +970,14 @@ Die Funktion `zaehle` bekommt eine **Funktion als Argument**: `zaehle((k) => k.f
 
 1. Baue drei Schwierigkeitsstufen ein: Die Tasten **1**, **2** und **3** starten ein Spiel mit 10, 20 oder 35 Minen.
 2. Mache das Feld größer, zum Beispiel 20 × 14 Kästchen. Was musst du außer `SPALTEN` und `ZEILEN` noch anpassen?
-3. Merke dir die beste Zeit für einen Sieg und zeige sie in der Leiste an.
+3. Merke dir die beste Zeit für einen Sieg und zeige sie in der Leiste an. Mit `storeItem` und `getItem` übersteht sie sogar das Neuladen der Seite. Dafür hat die leere Zelle unten schon `--speichern` in der ersten Zeile.
 4. Bonus: Ein Doppelklick (`doubleClicked`) auf eine offene Zahl deckt alle Nachbarn ohne Fahne auf, wenn rundherum genau so viele Fahnen stehen, wie die Zahl angibt. Erfahrene Spielerinnen und Spieler sparen damit viele Klicks.
 
 ```python
-%%p5 360 400
+%%p5 360 430 --speichern
 // Kopiere das fertige Spiel hierher und erweitere es.
 function setup() {
-  createCanvas(360, 400);
+  createCanvas(360, 430);
 }
 
 function draw() {
