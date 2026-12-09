@@ -79,7 +79,7 @@ Gelöst für Block D, geprüft in Chromium (direkt, als eingebettetes iframe und
 | Klang starten | Browser erlauben Ton erst nach einer Nutzeraktion | im Modul erklärt, Sketches starten Ton beim ersten Klick |
 | Fehler aus Bibliotheken | Meldungen vor dem Aufbau der Ausgabezeile gingen verloren, Tone.js schrieb ein Banner in jede Ausgabe | Meldungen werden gepuffert, `%c`-Formatierung entfernt, `TONE_SILENCE_LOGGING` gesetzt |
 
-Noch offen: Open-Meteo und USGS ließen sich aus der Entwicklungsumgebung nicht erreichen. Die Module 53 Teil 4–6 sind gegen nachgebaute Antworten im dokumentierten Format getestet und sollten nach dem Veröffentlichen einmal mit echten Daten ausprobiert werden.
+Im Dezember 2026 mit echten Daten getestet: Open-Meteo und USGS liefern das erwartete Format mit CORS-Freigabe, die Module 53 Teil 4–6 laufen fehlerfrei. Angepasst wurden die Erklärung zum Histogramm (unter Stärke 4 erfasst der USGS fast nur Beben in den USA) und `kuesten.json` (Umrisse an der Datumsgrenze geteilt, vorher zogen sie Linien quer über die Karte).
 
 ## Reihenfolge
 

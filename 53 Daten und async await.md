@@ -550,7 +550,11 @@ function keyPressed() {
 }
 ```
 
-Die Balken fallen nach rechts steil ab. Das ist ein Naturgesetz, das **Gutenberg-Richter-Gesetz**: Pro ganzer Stärkestufe gibt es ungefähr zehnmal weniger Beben. Auf der logarithmischen Skala, auf der jede Zehnerpotenz gleich viel Platz bekommt, wird daraus eine fast gerade Treppe. Dass die erste Klasse oft etwas kleiner ist als die zweite, liegt nicht an der Natur, sondern daran, dass schwache Beben fern von Messstationen nicht immer erfasst werden.
+Ab Stärke 4,5 fallen die Balken nach rechts steil ab. Das ist ein Naturgesetz, das **Gutenberg-Richter-Gesetz**: Pro ganzer Stärkestufe gibt es ungefähr zehnmal weniger Beben. Auf der logarithmischen Skala, auf der jede Zehnerpotenz gleich viel Platz bekommt, wird daraus eine fast gerade Treppe.
+
+Links davon passt das Bild nicht zum Gesetz: Die Klassen unter 4 sind kleiner, als sie sein müssten, und bei 4,0 steigen die Balken noch einmal an. Das liegt nicht an der Natur, sondern an der Messung. Weltweit erfasst der USGS Beben erst ab etwa Stärke 4 vollständig. Schwächere Beben kennt er vor allem dort, wo dichte Messnetze stehen: in Alaska, Kalifornien und anderen Teilen der USA. Die Daten zeigen also nicht nur die Erde, sondern auch, wo gemessen wird. Das gilt für viele Datensätze und lohnt sich immer zu fragen.
+
+Übrigens: Ein paar Beben haben die Stärke 2,45. Der USGS zählt sie zur Datei „ab 2,5“, weil sie gerundet 2,5 ergeben. In die Klassen fallen sie nicht, deshalb ist die Summe der Balken etwas kleiner als die Zahl in der Überschrift.
 
 ## Teil 6: Abschlussprojekt – Erdbebenkarte
 
@@ -712,7 +716,7 @@ function keyPressed() {
 }
 ```
 
-Auf der Karte erscheinen die Grenzen der **Erdplatten**, obwohl niemand sie eingezeichnet hat: Die Beben reihen sich rund um den Pazifik auf, den „Feuerring“, und ziehen sich als dünne Linie durch die Mitte des Atlantiks. Die Daten zeichnen das Bild selbst. Die blauen, tiefen Beben liegen fast immer auf einer Seite eines Tiefseegrabens, etwa vor Japan oder Südamerika. Dort schiebt sich eine Platte schräg unter die andere und bebt noch in hunderten Kilometern Tiefe.
+Auf der Karte erscheinen die Grenzen der **Erdplatten**, obwohl niemand sie eingezeichnet hat: Die Beben reihen sich rund um den Pazifik auf, den „Feuerring“, und ziehen sich vom Mittelmeer bis nach Indonesien. Einzelne Punkte mitten im Atlantik markieren den Mittelatlantischen Rücken. Die Daten zeichnen das Bild selbst. Das dichte Gewimmel kleiner Kreise in Alaska und im Westen der USA hat dagegen denselben Grund wie der Knick im Histogramm aus Teil 5: Dort werden auch schwache Beben gemessen. Die blauen, tiefen Beben liegen fast immer auf einer Seite eines Tiefseegrabens, etwa vor Japan oder Südamerika. Dort schiebt sich eine Platte schräg unter die andere und bebt noch in hunderten Kilometern Tiefe.
 
 Die Daten sind echt und ändern sich ständig. Führst du die Zelle nächste Woche erneut aus, siehst du eine andere Karte.
 
