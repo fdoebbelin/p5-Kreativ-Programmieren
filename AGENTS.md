@@ -129,6 +129,5 @@ Bei neuen oder geänderten Modulen immer mitpflegen:
 
 ## Offene Punkte (Stand Dezember 2026)
 
-- Modul 53, Teile 4–6: einmal mit echten Daten von Open-Meteo und USGS testen. Bisher nur gegen nachgebaute Antworten geprüft.
 - ml5.js mit Webcam ist technisch möglich (`--mit <URL> --kamera`), inhaltlich aber noch nicht geplant.
 - Firefox in der CI ist zurückgestellt (kein WebGL headless ohne GPU).
