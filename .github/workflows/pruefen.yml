@@ -1,9 +1,15 @@
 name: Lektionen prüfen
 
-# Führt jede Lektion als Notebook aus und lädt jeden Sketch in Chromium
+# Führt Lektionen als Notebook aus und lädt jeden Sketch in Chromium
 # (werkzeuge/pruefen.py). Fehler erscheinen als Anmerkung an der Datei.
 # Firefox ist nicht dabei: Headless und ohne Grafikkarte bekommt er kein
 # WebGL, die Module 50 und 51 würden also immer scheitern.
+#
+# Geprüft wird nur, was eine Änderung betreffen kann (werkzeuge/auswahl.py):
+# zentrale Dateien wie p5magic.py → alle Lektionen, geänderte Lektionen →
+# nur diese, geänderte Medien → die Lektionen, die sie laden, sonst nichts.
+# Der Lauf startet trotzdem immer, damit ein Pull Request nicht auf eine
+# fehlende Prüfung wartet. Von Hand gestartet prüft er alle Lektionen.
 
 on:
   pull_request:
@@ -25,13 +31,35 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Betroffene Lektionen auswählen
+        id: auswahl
+        env:
+          EREIGNIS: ${{ github.event_name }}
+          BASIS: ${{ github.base_ref }}
+          VORHER: ${{ github.event.before }}
+        run: |
+          case "$EREIGNIS" in
+            pull_request) REF="origin/$BASIS" ;;
+            push)         REF="$VORHER" ;;
+            *)            REF="" ;;
+          esac
+          python3 werkzeuge/auswahl.py "$REF" > "$RUNNER_TEMP/auswahl.txt"
+          cat "$RUNNER_TEMP/auswahl.txt"
+          echo "anzahl=$(wc -l < "$RUNNER_TEMP/auswahl.txt")" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@v6
+        if: steps.auswahl.outputs.anzahl != '0'
         with:
           enable-cache: true
       - name: Browser installieren
+        if: steps.auswahl.outputs.anzahl != '0'
         run: uv run --group pruefen playwright install --with-deps chromium
       - name: Lektionen prüfen
-        run: uv run --group pruefen python werkzeuge/pruefen.py
+        if: steps.auswahl.outputs.anzahl != '0'
+        run: |
+          mapfile -t LEKTIONEN < "$RUNNER_TEMP/auswahl.txt"
+          uv run --group pruefen python werkzeuge/pruefen.py "${LEKTIONEN[@]}"
       - name: Bilder fehlerhafter Sketches hochladen
         if: failure()
         uses: actions/upload-artifact@v4

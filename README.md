@@ -160,7 +160,14 @@ uv run --group pruefen python werkzeuge/pruefen.py
 
 Einzelne Lektionen prüft `werkzeuge/pruefen.py "13 Spieleklassiker Schlange.md"`, Firefox statt Chromium `--browser firefox`. Bilder der fehlerhaften Sketches landen im Ordner `pruefung/`.
 
-Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“, in Chromium). Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs listet alle Lektionen auf. Hängt ein Sketch länger als zwei Minuten, etwa in einer Endlosschleife, zählt er als Fehler. Firefox läuft dort nicht mit: Ohne Grafikkarte bekommt er headless kein WebGL.
+Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Pull Request und jedem Push auf `main` (Workflow „Lektionen prüfen“, in Chromium). Geprüft wird nur, was die Änderung betreffen kann (`werkzeuge/auswahl.py`):
+
+- Zentrale Dateien wie `p5magic.py`, das Prüfskript, die Abhängigkeiten oder der Workflow geändert → alle Lektionen.
+- Lektion geändert oder neu → nur diese.
+- Datei in `medien/` geändert → die Lektionen, die sie laden.
+- Sonst, etwa nur README oder PLANUNG → keine Lektion. Der Lauf ist dann nach wenigen Sekunden grün.
+
+Von Hand gestartet (*Run workflow*) prüft er alle Lektionen. Lokal wählt `werkzeuge/pruefen.py --seit origin/main` genauso aus. Fehler erscheinen als Anmerkung an der betroffenen Datei, die Zusammenfassung des Laufs nennt die Auswahl und listet die geprüften Lektionen auf. Hängt ein Sketch länger als zwei Minuten, etwa in einer Endlosschleife, zählt er als Fehler. Firefox läuft dort nicht mit: Ohne Grafikkarte bekommt er headless kein WebGL.
 
 Lesebeispiele, die nicht ausgeführt werden sollen, stehen in ```` ```javascript ````-Blöcken innerhalb von `<!-- #region -->` … `<!-- #endregion -->`. Sonst würde Jupytext daraus eine ausführbare Zelle machen. `werkzeuge/lesebeispiele.py` setzt die Markierungen automatisch.
 

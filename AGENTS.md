@@ -16,10 +16,11 @@ Diese Datei richtet sich an Coding-Agenten (Claude Code, opencode u. a.), die an
 | `NN Titel.md` | Lektionen und Module (Jupytext-Markdown) |
 | `p5magic.py` | `%%p5`-Zellmagie: Argumente, iframe-Sandbox, Ausgabezeile, Speicher-Umleitung |
 | `werkzeuge/pruefen.py` | Prüft Aufbau, führt Notebooks aus, lädt jeden Sketch in Playwright |
+| `werkzeuge/auswahl.py` | Wählt per `git diff` die Lektionen aus, die eine Änderung betrifft (für CI und `--seit`) |
 | `werkzeuge/lesebeispiele.py` | Fasst ```` ```javascript ````-Blöcke in `<!-- #region -->` ein |
 | `werkzeuge/lite_bauen.py` | Baut die JupyterLite-Seite nach `_site/` |
 | `medien/` + `medien/QUELLEN.md` | Bilder und JSON für Block D, jede Datei mit Urheber und Lizenz |
-| `.github/workflows/pruefen.yml` | CI „Lektionen prüfen“ (Chromium) bei jedem PR und Push auf `main` |
+| `.github/workflows/pruefen.yml` | CI „Lektionen prüfen“ (Chromium) bei jedem PR und Push auf `main`, nur betroffene Lektionen |
 | `.github/workflows/jupyterlite.yml` | Baut und veröffentlicht GitHub Pages bei Push auf `main` |
 | `lite/jupyter-lite.json` | Einstellungen für JupyterLite |
 
@@ -33,6 +34,7 @@ uv run jupyter lab                                         # Kurs lokal öffnen
 uv run --group pruefen playwright install chromium         # einmalig
 uv run --group pruefen python werkzeuge/pruefen.py         # alle Lektionen prüfen
 uv run --group pruefen python werkzeuge/pruefen.py "20 Vektoren.md"   # einzelne Lektion
+uv run --group pruefen python werkzeuge/pruefen.py --seit origin/main  # nur betroffene, wie die CI
 uv run python werkzeuge/lesebeispiele.py *.md              # Lesebeispiele einfassen
 uv run --group lite python werkzeuge/lite_bauen.py         # JupyterLite bauen
 ```
@@ -120,6 +122,7 @@ Bei neuen oder geänderten Modulen immer mitpflegen:
 
 ## Git-Arbeitsweise
 
+- Die CI prüft nur betroffene Lektionen: zentrale Dateien (`p5magic.py`, `werkzeuge/pruefen.py`, `werkzeuge/auswahl.py`, `pyproject.toml`, `uv.lock`, Workflow) → alle, geänderte Lektionen → diese, geänderte Medien → die Lektionen, die sie laden, sonst keine. Kommt eine neue zentrale Datei hinzu, in `ZENTRAL` in `werkzeuge/auswahl.py` eintragen.
 - Nicht direkt auf `main` arbeiten. Für jeden Block bzw. jede zusammenhängende Änderung einen eigenen Branch und Pull Request anlegen. Die CI „Lektionen prüfen“ muss grün sein.
 - Commit-Nachrichten deutsch, kurz, im Muster `Bereich: was` – z. B. `Block D: Modul 52 Klang`, `p5magic: …`, `Prüfung: …`, `Fraktale: Pflanzen im L-System-Garten größer zeichnen`.
 - Committen und Pushen nur nach Rückfrage oder auf ausdrücklichen Auftrag.

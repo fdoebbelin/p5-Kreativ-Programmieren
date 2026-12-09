@@ -4,8 +4,10 @@ Aufruf aus dem Kursordner:
 
     uv run --group pruefen playwright install chromium      # einmalig
     uv run --group pruefen python werkzeuge/pruefen.py [--browser firefox] [lektion.md ...]
+    uv run --group pruefen python werkzeuge/pruefen.py --seit origin/main
 
-Ohne Dateinamen werden alle Lektionen geprüft.
+Ohne Dateinamen werden alle Lektionen geprüft. Mit ``--seit`` nur die, die
+seit dieser Version betroffen sind (Regeln in ``werkzeuge/auswahl.py``).
 
 Schritt 1 prüft den Aufbau: Erlaubt sind nur Codezellen mit ``%load_ext p5magic``
 oder ``%%p5``. Lesebeispiele gehören in ```javascript-Blöcke innerhalb von
@@ -271,8 +273,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("lektionen", nargs="*", type=Path)
     parser.add_argument("--browser", choices=["chromium", "firefox"], default="chromium")
+    parser.add_argument("--seit", metavar="REF",
+                        help="nur Lektionen prüfen, die seit REF betroffen sind (siehe auswahl.py)")
     args = parser.parse_args()
-    lektionen = args.lektionen or sorted(KURS.glob("[0-9][0-9] *.md"))
+    if args.seit:
+        from auswahl import auswaehlen
+        lektionen, grund = auswaehlen(args.seit)
+        print(f"Auswahl: {grund}", flush=True)
+        if not lektionen:
+            return 0
+    else:
+        lektionen = args.lektionen or sorted(KURS.glob("[0-9][0-9] *.md"))
     start = time.monotonic()
 
     fehler = {}
