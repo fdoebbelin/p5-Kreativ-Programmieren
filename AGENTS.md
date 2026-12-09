@@ -2,6 +2,11 @@
 
 Diese Datei richtet sich an Coding-Agenten (Claude Code, opencode u. a.), die an den Kursunterlagen weiterarbeiten. Was Lernende wissen müssen, steht in [README.md](README.md). Was geplant und erledigt ist, steht in [PLANUNG.md](PLANUNG.md). Vor größeren Arbeiten beide lesen.
 
+## Sitzungen beginnen und beenden
+
+- **Zu Beginn jeder Sitzung [HANDOFF.md](HANDOFF.md) lesen.** Dort stehen der aktuelle Stand, was zuletzt gemacht wurde, und die nächsten Schritte.
+- **Am Ende einer Sitzung HANDOFF.md aktualisieren:** Stand mit Datum, was in dieser Sitzung erledigt wurde (PRs, Erkenntnisse) und die nächsten Schritte nach Priorität. Ältere Sitzungen nicht stapeln, die Git-Geschichte reicht. Erledigte nächste Schritte streichen, neue offene Punkte ergänzen. Was dauerhaft geplant ist, gehört in PLANUNG.md.
+
 ## Das Projekt in Kürze
 
 - Deutschsprachiger Einsteigerkurs „Kreatives Programmieren mit p5.js“. Die Lektionen sind Markdown-Dateien im Wurzelordner, die Jupytext als Notebook öffnet.
